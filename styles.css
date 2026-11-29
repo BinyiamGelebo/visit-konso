@@ -3253,3 +3253,144 @@ html[data-theme="dark"] .essentials-chips a:focus-visible {
   background: var(--link-blue-deep) !important;
   color: #fff !important;
 }
+
+/* ==========================================================================
+   v15 — ROUNDED FOOTER CARD + THEME LOCK
+   Final layer. The footer is one rounded glass card containing the brand,
+   visitor information chips and the Developed by button. All colors are
+   theme-scoped so light and dark stay readable.
+   ========================================================================== */
+
+:root {
+  --footer-card-radius: 26px;
+  --footer-card-bg: rgba(255, 255, 255, .82);
+  --footer-card-line: rgba(28, 28, 30, .12);
+  --footer-card-text: #1c1c1e;
+  --footer-card-muted: #54545a;
+  --footer-chip-bg: rgba(255, 255, 255, .7);
+  --footer-chip-line: rgba(28, 28, 30, .1);
+}
+html[data-theme="dark"] {
+  --footer-card-bg: rgba(32, 32, 36, .72);
+  --footer-card-line: rgba(255, 255, 255, .12);
+  --footer-card-text: #f5f5f7;
+  --footer-card-muted: rgba(245, 245, 247, .72);
+  --footer-chip-bg: rgba(255, 255, 255, .06);
+  --footer-chip-line: rgba(255, 255, 255, .1);
+}
+
+html[data-theme="light"] .site-footer,
+html[data-theme="dark"] .site-footer {
+  display: block;
+  min-height: 0;
+  padding: calc(26px + var(--ios-safe-bottom)) 6.1vw 26px;
+  border-top: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--footer-card-text);
+}
+.footer-card {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--footer-card-line);
+  border-radius: var(--footer-card-radius);
+  background: var(--footer-card-bg);
+  box-shadow: 0 22px 60px -36px rgba(20, 35, 70, .5), inset 0 1px 0 rgba(255, 255, 255, .32);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  color: var(--footer-card-text);
+}
+.footer-main { display: flex; align-items: center; gap: 16px; }
+.footer-main .footer-mark { margin-right: auto; }
+.footer-tagline { margin: 0; color: var(--footer-card-muted); font-size: 12px; }
+.footer-main .back-top { margin-left: auto; }
+html[data-theme="light"] .site-footer .footer-card .wordmark-text strong,
+html[data-theme="dark"] .site-footer .footer-card .wordmark-text strong { color: var(--footer-card-text); }
+html[data-theme="light"] .site-footer .footer-card .wordmark-text small,
+html[data-theme="dark"] .site-footer .footer-card .wordmark-text small { color: var(--footer-card-muted); }
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--footer-card-line);
+}
+.footer-meta-label {
+  margin-right: 2px;
+  color: var(--footer-card-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.footer-info-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px;
+  border: 1px solid var(--footer-chip-line);
+  border-radius: 14px;
+  background: var(--footer-chip-bg);
+  color: var(--link-blue) !important;
+  font-size: 12px;
+  text-decoration: none;
+  transition: transform .3s var(--ios-ease), border-color .3s var(--ios-ease);
+}
+html[data-theme="dark"] .footer-info-chip { color: var(--link-blue-bright) !important; }
+.footer-info-chip:hover { transform: translateY(-2px); border-color: var(--link-blue); }
+.footer-info-chip span {
+  color: var(--footer-card-muted);
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.footer-info-chip strong { color: inherit; font-size: 12px; font-weight: 600; }
+
+html[data-theme="light"] .site-footer .site-credit,
+html[data-theme="dark"] .site-footer .site-credit {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--footer-card-line);
+  color: var(--footer-card-text);
+}
+html[data-theme="light"] .site-footer .developer-toggle { color: var(--link-blue) !important; }
+html[data-theme="dark"] .site-footer .developer-toggle { color: var(--link-blue-bright) !important; }
+html[data-theme="light"] .site-footer .back-top,
+html[data-theme="dark"] .site-footer .back-top {
+  border-color: var(--footer-card-line);
+  background: var(--footer-chip-bg);
+  color: var(--link-blue) !important;
+}
+html[data-theme="dark"] .site-footer .back-top { color: var(--link-blue-bright) !important; }
+
+@media (max-width: 700px) {
+  .footer-main { flex-wrap: wrap; }
+  .footer-main .footer-mark { width: 100%; margin-right: 0; }
+  .footer-tagline { width: 100%; }
+  .footer-main .back-top { position: absolute; right: clamp(20px, 3vw, 32px); top: clamp(20px, 3vw, 32px); margin: 0; }
+  .footer-card { position: relative; }
+  .footer-meta { gap: 8px; }
+  html[data-theme="light"] .site-footer .site-credit,
+  html[data-theme="dark"] .site-footer .site-credit { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .developer-panel { left: auto; right: 0; width: min(280px, calc(100vw - 52px)); }
+}
+
+/* Footer chips override the global dark-panel link rule in light theme. */
+html[data-theme="light"] .site-footer .footer-info-chip { color: var(--link-blue) !important; }
+html[data-theme="dark"] .site-footer .footer-info-chip { color: var(--link-blue-bright) !important; }
+
+/* The disclosure card is right-aligned so it always stays on screen. */
+.site-footer .developer-panel { left: auto; right: 0; }
+@media (max-width: 600px) {
+  .site-footer .developer-panel { left: 0; right: auto; width: min(280px, calc(100vw - 52px)); }
+}

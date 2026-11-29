@@ -41,7 +41,7 @@
     [".getting-heading p:last-child", "Fageenyi fi tajaajilli ni jijjiiramu; kanaaf kunniin qabxii jalqabaa qofa. Imaltan dura naannoo irratti mirkaneeffadhaa."],
     [".getting-grid article strong", ["Karaa xiyyaaraa", "Karaa konkolaataa"]],
     [".getting-grid article p", ["Buufatni xiyyaaraa dhiyoon Arba Minch dha; Konsoo irraa gara kaabaatti kiilomeetira 85 ta’a. Sagantaa balallii Finfinnee–Arba Minch ammaa mirkaneeffadhu.", "Kaaraatiin Finfinnee irraa gara kibbaatti kiilomeetira 540 ta’a; daandiin Butajiraa fi Arba Minch keessa darba. Daandiin Finfinnee irraa ka’uun iddoo darbii dha."]],
-    [".site-footer > p:nth-of-type(1)", "Lafa jiraataa kibba Itoophiyaa."],
+    [".footer-tagline", "Lafa jiraataa kibba Itoophiyaa."],
     [".site-nav .nav-cta", 'Konsoo daawwadhu <span aria-hidden="true">↗</span>', 1],
     [".landscape-body > a", 'Aadaa Konsoo baradhu <span aria-hidden="true">↓</span>', 1],
     [".map-copy > a", 'Google Maps keessa bani <span aria-hidden="true">↗</span>', 1],
