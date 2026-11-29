@@ -3456,3 +3456,46 @@ html[data-theme="dark"] .hero-dots button.is-active { width: 44px; }
 @media (hover: none) {
   .place-entry p { max-height: 200px; }
 }
+
+/* ==========================================================================
+   v18 — MODERN MULTILINGUAL TYPE SYSTEM
+   English and Afaan Oromoo share a native-first Inter / Newsreader stack;
+   Amharic gets Noto Sans / Noto Serif Ethiopic for correct glyph shapes.
+   Loaded webfonts are preferred; Apple devices keep their native system fonts.
+   ========================================================================== */
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Manrope",
+    "Helvetica Neue", "Segoe UI", Roboto, Arial, "Noto Sans Ethiopic", sans-serif;
+  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Newsreader",
+    "Cormorant Garamond", "Helvetica Neue", "Segoe UI", Arial, Georgia,
+    "Noto Serif Ethiopic", serif;
+  --lux-serif: var(--serif);
+  --display-font: var(--serif);
+}
+html[data-theme="light"] body,
+html[data-theme="dark"] body { font-family: var(--sans); }
+html[data-theme="light"] :is(h1, h2, h3, h4, .wordmark-text strong,
+    .landscape-facts strong, .heritage-facts strong, .hero-facts strong),
+html[data-theme="dark"] :is(h1, h2, h3, h4, .wordmark-text strong,
+    .landscape-facts strong, .heritage-facts strong, .hero-facts strong) {
+  font-family: var(--serif);
+  font-weight: 650;
+  letter-spacing: -.03em;
+}
+html[data-theme="light"][lang="am"] body,
+html[data-theme="dark"][lang="am"] body { font-family: "Noto Sans Ethiopic", var(--sans); }
+html[data-theme="light"][lang="am"] :is(h1, h2, h3, h4, .wordmark-text strong,
+    .landscape-facts strong, .heritage-facts strong, .hero-facts strong),
+html[data-theme="dark"][lang="am"] :is(h1, h2, h3, h4, .wordmark-text strong,
+    .landscape-facts strong, .heritage-facts strong, .hero-facts strong) {
+  font-family: "Noto Serif Ethiopic", var(--serif);
+  letter-spacing: 0;
+}
+html[data-theme="light"][lang="om"] body,
+html[data-theme="dark"][lang="om"] body { font-family: var(--sans); }
+html[data-theme="light"][lang="om"] :is(h1, h2, h3, h4, .wordmark-text strong,
+    .landscape-facts strong, .heritage-facts strong, .hero-facts strong),
+html[data-theme="dark"][lang="om"] :is(h1, h2, h3, h4, .wordmark-text strong,
+    .landscape-facts strong, .heritage-facts strong, .hero-facts strong) {
+  font-family: var(--serif);
+}

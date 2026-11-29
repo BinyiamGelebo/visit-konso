@@ -145,6 +145,56 @@ let currentItinerary = null;
 let itineraryRequestId = 0;
 let profileRequestId = 0;
 
+/* Status copy follows the selected language, including Afaan Oromoo. */
+const UI_TEXT = {
+  itineraryLoading: {
+    en: "Loading the visit outline…",
+    am: "የጉብኝት እቅዱ በመጫን ላይ ነው…",
+    om: "Qabxiiwwan daawwannaa qophaa'uu jiru…"
+  },
+  itineraryError: {
+    en: "The visit outline could not be loaded. Please refresh the page.",
+    am: "የጉብኝት እቅዱን መጫን አልተቻለም። እባክዎ ገጹን ያድሱ።",
+    om: "Qabxiiwwan daawwannaa hin argamne. Maaloo fuula haallaqaa'i."
+  },
+  profileLoading: {
+    en: "Loading the Konso people profile…",
+    am: "የኮንሶ ሕዝብ መገለጫ በመጫን ላይ ነው…",
+    om: "Odeeffannoo uummata Konsoo qophaa'uu jira…"
+  },
+  profileError: {
+    en: "The Konso people profile could not be loaded. Please refresh the page.",
+    am: "የኮንሶ መገለጫውን መጫን አልተቻለም። እባክዎ ገጹን ያድሱ።",
+    om: "Odeeffannoo uummata Konsoo hin argamne. Maaloo fuula haallaqaa'i."
+  },
+  outlineNotReady: {
+    en: "The visit outline is not ready to download.",
+    am: "የጉብኝት እቅዱ ገና አልተጫነም።",
+    om: "Qabxiiwwan daawwannaa buufuuf qophaa'iin jiran."
+  },
+  outlineDownloaded: {
+    en: "Visit outline downloaded.",
+    am: "የጉብኝት እቅድ ወርዷል።",
+    om: "Qabxiiwwan daawwannaa buufataniiru."
+  },
+  outlineHeading: {
+    en: (days) => `Visit Konso: ${days}-day outline`,
+    am: (days) => `የኮንሶ ${days} ቀን የጉብኝት እቅድ`,
+    om: (days) => `Daawwannaa Konsoo — qabxiiwwan guyyaa ${days}`
+  },
+  outlineNote: {
+    en: "Confirm routes and access with a local guide.",
+    am: "መንገዶችንና የመድረሻ ፈቃድን ከአካባቢው አስጎብኚ ጋር ያረጋግጡ።",
+    om: "Karaa fi seensaa qajeelcha naannoo waliin mirkaneeffadhu."
+  }
+};
+
+function uiText(key, language, ...args) {
+  const entry = UI_TEXT[key];
+  const value = entry[language] ?? entry.en;
+  return typeof value === "function" ? value(...args) : value;
+}
+
 function firstText(element) {
   if (!element) return "";
   return [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())?.textContent ?? "";
@@ -199,6 +249,15 @@ function saveOriginals(copy) {
 
 const englishCopy = saveOriginals(amharicCopy);
 
+function refreshMenuLabel() {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  const language = document.documentElement.lang;
+  menuToggle.setAttribute("aria-label", language === "am"
+    ? (isOpen ? "ምናሌውን ዝጋ" : "ምናሌውን ክፈት")
+    : language === "om" ? (isOpen ? "Baafata cufi" : "Baafata bani")
+    : (isOpen ? "Close navigation" : "Open navigation"));
+}
+
 function setLanguage(language) {
   window.omRestore?.();
   const copy = language === "am" ? amharicCopy : englishCopy;
@@ -246,15 +305,17 @@ function setLanguage(language) {
     : "Panoramic view of a traditional village in the Konso Cultural Landscape";
   storyTabs.forEach((tab, index) => setFirstText(tab, language === "am" ? amharicCopy.storyTabs[index] : ["Villages", "Terraces", "Heritage"][index]));
   languageSelect.value = language;
-  languageSelect.setAttribute("aria-label", language === "am" ? "ቋንቋ" : "Language");
-  siteNav.setAttribute("aria-label", language === "am" ? "ዋና ምናሌ" : "Main navigation");
-  document.querySelector(".story-tabs").setAttribute("aria-label", language === "am" ? "የኮንሶ ገጽታዎችን ይወቁ" : "Explore Konso themes");
-  document.querySelector(".photo-filters").setAttribute("aria-label", language === "am" ? "ፎቶዎችን በርዕስ ያጣሩ" : "Filter photographs");
-  document.querySelector(".planner-options").setAttribute("aria-label", language === "am" ? "የጉብኝት ቀናትን ይምረጡ" : "Choose a visit length");
-  document.querySelector(".itinerary-list").setAttribute("aria-label", language === "am" ? "የጉብኝት አስተያየት እቅድ" : "Suggested visit outline");
-  document.querySelector(".photo-viewer-close").setAttribute("aria-label", language === "am" ? "ፎቶውን ዝጋ" : "Close photograph");
+  languageSelect.setAttribute("aria-label", language === "am" ? "ቋንቋ" : language === "om" ? "Afaan" : "Language");
+  siteNav.setAttribute("aria-label", language === "am" ? "ዋና ምናሌ" : language === "om" ? "Baafata ijoo" : "Main navigation");
+  document.querySelector(".story-tabs").setAttribute("aria-label", language === "am" ? "የኮንሶ ገጽታዎችን ይወቁ" : language === "om" ? "Mata duree Konsoo baradhu" : "Explore Konso themes");
+  document.querySelector(".photo-filters").setAttribute("aria-label", language === "am" ? "ፎቶዎችን በርዕስ ያጣሩ" : language === "om" ? "Suuraawwan hiri" : "Filter photographs");
+  document.querySelector(".planner-options").setAttribute("aria-label", language === "am" ? "የጉብኝት ቀናትን ይምረጡ" : language === "om" ? "Dheerina daawwannaa filadhu" : "Choose a visit length");
+  document.querySelector(".itinerary-list").setAttribute("aria-label", language === "am" ? "የጉብኝት አስተያየት እቅድ" : language === "om" ? "Qabxiiwwan daawwannaa" : "Suggested visit outline");
+  document.querySelector(".photo-viewer-close").setAttribute("aria-label", language === "am" ? "ፎቶውን ዝጋ" : language === "om" ? "Suuraa cufi" : "Close photograph");
+  document.querySelector(".hero-pause").title = language === "am" ? "የስላይድ ትርኢቱን ያቁሙ" : language === "om" ? "Slideshow dhaabi" : "Pause slideshow";
+  document.querySelector("#people-profile-intro").textContent = uiText("profileLoading", language);
   document.querySelector(".map-block iframe").title = language === "am" ? "በደቡባዊ ኢትዮጵያ የኮንሶ ደጋማ አካባቢ የሚገኘው የካራት ከተማ ካርታ" : language === "om" ? "Kaartaa magaalaa Kaaraatii baddaa Konsoo keessa, kibba Itoophiyaa" : "Map of Karat town in the Konso highlands, southern Ethiopia";
-  document.querySelector(".back-top").setAttribute("aria-label", language === "am" ? "ወደ ላይ ይመለሱ" : "Back to top");
+  document.querySelector(".back-top").setAttribute("aria-label", language === "am" ? "ወደ ላይ ይመለሱ" : language === "om" ? "Gara gubbaatti deebi'i" : "Back to top");
   if (language === "om" || language === "am") window.applyOromo?.(language);
   document.querySelectorAll(".photo-open").forEach((button) => {
     const alt = button.querySelector("img").alt;
@@ -265,6 +326,7 @@ function setLanguage(language) {
   renderItinerary();
   loadPeopleProfile(language);
   refreshStory();
+  refreshMenuLabel();
   refreshThemeLabel();
 }
 
@@ -286,7 +348,7 @@ async function renderItinerary() {
   const downloadButton = document.querySelector("#download-plan");
   currentItinerary = null;
   downloadButton.disabled = true;
-  plannerStatus.textContent = language === "am" ? "የጉብኝት እቅዱ በመጫን ላይ ነው…" : "Loading the visit outline…";
+  plannerStatus.textContent = uiText("itineraryLoading", language);
 
   try {
     const payload = await apiOrStatic(`/api/itineraries?language=${language}&days=${selectedVisitDays}`, (g) => ({ language, days: selectedVisitDays, itinerary: g.itineraries[language][String(selectedVisitDays)] }));
@@ -322,9 +384,7 @@ async function renderItinerary() {
     if (requestId !== itineraryRequestId) return;
     console.error("Could not load the Konso itinerary.", error);
     plannerList.replaceChildren();
-    plannerStatus.textContent = language === "am"
-      ? "የጉብኝት እቅዱን መጫን አልተቻለም። እባክዎ ገጹን ያድሱ።"
-      : "The visit outline could not be loaded. Please refresh the page.";
+    plannerStatus.textContent = uiText("itineraryError", language);
   }
 }
 
@@ -387,9 +447,7 @@ async function loadPeopleProfile(language) {
   } catch (error) {
     if (requestId !== profileRequestId) return;
     console.error("Could not load the Konso people profile.", error);
-    document.querySelector("#people-profile-status").textContent = language === "am"
-      ? "የኮንሶ መገለጫውን መጫን አልተቻለም። እባክዎ ገጹን ያድሱ።"
-      : "The Konso people profile could not be loaded. Please refresh the page.";
+    document.querySelector("#people-profile-status").textContent = uiText("profileError", language);
   } finally {
     if (requestId === profileRequestId) profile.setAttribute("aria-busy", "false");
   }
@@ -408,15 +466,11 @@ function showPhoto(button) {
 function downloadItinerary() {
   const language = ["am", "om"].includes(document.documentElement.lang) ? document.documentElement.lang : "en";
   if (!currentItinerary) {
-    plannerStatus.textContent = language === "am"
-      ? "የጉብኝት እቅዱ ገና አልተጫነም።"
-      : "The visit outline is not ready to download.";
+    plannerStatus.textContent = uiText("outlineNotReady", language);
     return;
   }
-  const heading = language === "am" ? `የኮንሶ ${selectedVisitDays} ቀን የጉብኝት እቅድ` : `Visit Konso: ${selectedVisitDays}-day outline`;
-  const note = language === "am"
-    ? "መንገዶችንና የመድረሻ ፈቃድን ከአካባቢው አስጎብኚ ጋር ያረጋግጡ።"
-    : "Confirm routes and access with a local guide.";
+  const heading = uiText("outlineHeading", language, selectedVisitDays);
+  const note = uiText("outlineNote", language);
   const content = [heading, "", ...currentItinerary.flatMap(({ title, detail }, index) => [`${index + 1}. ${title}`, `   ${detail}`]), "", note].join("\n");
   const file = new Blob([content], { type: "text/plain;charset=utf-8" });
   const downloadLink = document.createElement("a");
@@ -427,7 +481,7 @@ function downloadItinerary() {
   downloadLink.click();
   downloadLink.remove();
   window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
-  plannerStatus.textContent = language === "am" ? "የጉብኝት እቅድ ወርዷል።" : "Visit outline downloaded.";
+  plannerStatus.textContent = uiText("outlineDownloaded", language);
 }
 
 function refreshStory() {
@@ -521,18 +575,14 @@ themeToggle.addEventListener("click", () => setTheme(document.documentElement.da
 menuToggle.addEventListener("click", () => {
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  const lang = document.documentElement.lang;
-  menuToggle.setAttribute("aria-label", lang === "am"
-    ? (isOpen ? "ምናሌውን ክፈት" : "ምናሌውን ዝጋ")
-    : lang === "om" ? (isOpen ? "Baafata bana" : "Baafata cufi")
-    : (isOpen ? "Open navigation" : "Close navigation"));
+  refreshMenuLabel();
   siteNav.classList.toggle("is-open", !isOpen);
 });
 
 siteNav.addEventListener("click", (event) => {
   if (!event.target.closest("a")) return;
   menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", document.documentElement.lang === "am" ? "ምናሌውን ክፈት" : document.documentElement.lang === "om" ? "Baafata bana" : "Open navigation");
+  refreshMenuLabel();
   siteNav.classList.remove("is-open");
 });
 

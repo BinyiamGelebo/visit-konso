@@ -48,6 +48,8 @@
       img.alt = lang === "en" ? img.dataset.altEn : img.dataset[lang === "am" ? "altAm" : "altOm"];
     });
     document.querySelectorAll("[data-aria-key]").forEach((el) => {
+      /* The slideshow owns its pause/play label because it changes with state. */
+      if (el.dataset.ariaKey === "heroPause") return;
       const entry = ARIA[el.dataset.ariaKey];
       if (entry) el.setAttribute("aria-label", entry[lang] || entry.en);
     });

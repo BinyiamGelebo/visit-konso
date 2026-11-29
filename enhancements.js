@@ -2,7 +2,6 @@
   "use strict";
   const checklist = document.querySelector(".visitor-checklist");
   if (checklist) {
-    const items = [...checklist.querySelectorAll('input[type="checkbox"]')];
     const button = checklist.querySelector(".checklist-print");
     const labels = {
       en: "Print checklist",
@@ -11,10 +10,14 @@
     };
     const baseLabel = () => labels[document.documentElement.lang] || labels.en;
     const update = () => {
+      const items = [...checklist.querySelectorAll('input[type="checkbox"]')];
       const done = items.filter(item => item.checked).length;
       if (button) button.textContent = done ? `${baseLabel()} · ${done}/${items.length}` : baseLabel();
     };
-    items.forEach(item => item.addEventListener("change", update));
+    /* Delegate: translation restore can replace the checkbox nodes. */
+    checklist.addEventListener("change", (event) => {
+      if (event.target.matches('input[type="checkbox"]')) update();
+    });
     new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     document.querySelector("#language-select")?.addEventListener("change", update);
     update();
@@ -71,8 +74,8 @@
     const language = document.documentElement.lang;
     const labels = {
       en: { pause: "Pause slideshow", play: "Play slideshow" },
-      am: { pause: "የፎቶ ማሳያውን አቁም", play: "የፎቶ ማሳያውን አጫውት" },
-      om: { pause: "Agarsiisa suuraa dhaabi", play: "Agarsiisa suuraa jalqabi" }
+      am: { pause: "የስላይድ ትርኢቱን ያቁሙ", play: "የስላይድ ትርኢቱን ያጫውቱ" },
+      om: { pause: "Slideshow dhaabi", play: "Slideshow jalqabi" }
     }[language] || { pause: "Pause slideshow", play: "Play slideshow" };
     const text = manuallyPaused ? labels.play : labels.pause;
     pauseButton.setAttribute("aria-label", text);
