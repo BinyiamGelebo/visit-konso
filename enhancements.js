@@ -4,11 +4,19 @@
   if (checklist) {
     const items = [...checklist.querySelectorAll('input[type="checkbox"]')];
     const button = checklist.querySelector(".checklist-print");
+    const labels = {
+      en: "Print checklist",
+      am: "ዝርዝሩን ያትሙ",
+      om: "Tarreewwan chaapisi"
+    };
+    const baseLabel = () => labels[document.documentElement.lang] || labels.en;
     const update = () => {
       const done = items.filter(item => item.checked).length;
-      if (button) button.textContent = done ? `Print checklist · ${done}/${items.length} prepared` : "Print checklist";
+      if (button) button.textContent = done ? `${baseLabel()} · ${done}/${items.length}` : baseLabel();
     };
     items.forEach(item => item.addEventListener("change", update));
+    new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    document.querySelector("#language-select")?.addEventListener("change", update);
     update();
   }
   const nav = document.querySelector(".site-nav");

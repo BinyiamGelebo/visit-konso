@@ -57,7 +57,7 @@ function setLanguage(language) {
 function setTheme(theme) {
   const isDark = theme === "dark";
   document.documentElement.dataset.theme = isDark ? "dark" : "light";
-  document.querySelector('meta[name="theme-color"]').content = "#2b2118";
+  document.querySelector('meta[name="theme-color"]').content = isDark ? "#0e0e10" : "#eef2f6";
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.querySelector(".theme-icon").textContent = isDark ? "☀" : "☾";
   const language = document.documentElement.lang;
@@ -88,6 +88,9 @@ menuToggle.addEventListener("click", () => {
 siteNav.addEventListener("click", (event) => {
   if (!event.target.closest("a")) return;
   menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", document.documentElement.lang === "am"
+    ? "ምናሌውን ክፈት"
+    : document.documentElement.lang === "om" ? "Baafata bani" : "Open navigation");
   siteNav.classList.remove("is-open");
 });
 

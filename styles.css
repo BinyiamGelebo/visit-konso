@@ -3443,3 +3443,16 @@ html[data-theme="dark"] .hero-dots button.is-active { width: 44px; }
   #language-select { width: 58px; }
   .menu-toggle { margin-left: 0; }
 }
+
+/* ==========================================================================
+   v17 — TRANSLATION LAYOUT GUARD
+   Longer Afaan Oromoo place descriptions need more room in the reveal cards
+   so no sentence is cut off at narrow iPhone widths.
+   ========================================================================== */
+.place-entry p,
+.place-entry:hover p,
+.place-entry:focus-within p,
+.place-entry:nth-child(8) p { max-height: 200px; }
+@media (hover: none) {
+  .place-entry p { max-height: 200px; }
+}
