@@ -2844,7 +2844,7 @@ html[data-theme="dark"] .immersive .text-link span { color: #1c1c1e; }
 /* Developer card: native <details> with an iOS popover surface. */
 .site-credit { align-items: center; }
 .developer-option { position: relative; display: inline-flex; }
-.developer-option > summary {
+.developer-toggle {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2860,12 +2860,11 @@ html[data-theme="dark"] .immersive .text-link span { color: #1c1c1e; }
   list-style: none;
   transition: background .25s var(--ios-ease), border-color .25s var(--ios-ease), transform .25s var(--ios-ease);
 }
-.developer-option > summary::-webkit-details-marker { display: none; }
-.developer-option > summary:hover { background: rgba(10, 132, 255, .24); border-color: rgba(142, 197, 255, .55); }
-.developer-option > summary:active { transform: scale(.96); }
-.developer-option > summary:focus-visible { outline: 2px solid #8ec5ff; outline-offset: 2px; }
+.developer-toggle:hover { background: rgba(10, 132, 255, .24); border-color: rgba(142, 197, 255, .55); }
+.developer-toggle:active { transform: scale(.96); }
+.developer-toggle:focus-visible { outline: 2px solid #8ec5ff; outline-offset: 2px; }
 .developer-chevron { font-size: 14px; line-height: 1; transition: transform .3s var(--ios-ease); }
-.developer-option[open] .developer-chevron { transform: rotate(180deg); }
+.developer-option.is-open .developer-chevron { transform: rotate(180deg); }
 .developer-panel {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -3000,7 +2999,7 @@ body { min-height: 100svh; }
 
 /* One footer link: "Developed by" opens the developer card. */
 .site-credit-label { display: none; }
-.developer-option > summary {
+.developer-toggle {
   gap: 5px;
   padding: 0;
   border: 0;
@@ -3014,8 +3013,8 @@ body { min-height: 100svh; }
   text-underline-offset: 3px;
   opacity: .95;
 }
-.developer-option > summary:hover { background: transparent; border-color: #fff; color: #fff; }
-.developer-option > summary:active { transform: scale(.98); }
+.developer-toggle:hover { background: transparent; border-color: #fff; color: #fff; }
+.developer-toggle:active { transform: scale(.98); }
 .developer-identity {
   display: flex;
   flex-direction: column;
@@ -3122,5 +3121,54 @@ html[data-theme="dark"] :is(.hero-actions > .text-link, .about-hero-copy .text-l
 /* Developer card sits on light glass in light theme, dark glass in dark. */
 html[data-theme="light"] .site-footer .developer-row { color: var(--link-green) !important; }
 html[data-theme="dark"] .site-footer .developer-row { color: var(--link-green-bright) !important; }
-html[data-theme="light"] .developer-option > summary { color: var(--link-green-bright) !important; }
-html[data-theme="dark"] .developer-option > summary { color: var(--link-green) !important; }
+html[data-theme="light"] .developer-toggle { color: var(--link-green-bright) !important; }
+html[data-theme="dark"] .developer-toggle { color: var(--link-green) !important; }
+
+/* ==========================================================================
+   v13 — LIGHT ORIENT-YOURSELF + LIGHT FOOTER + BUTTON DISCLOSURE
+   Final layer. In light theme the map panel and footer use bright paper
+   surfaces with dark green links. The developer credit is a real button.
+   ========================================================================== */
+
+.developer-panel[hidden] { display: none !important; }
+.developer-toggle { font-family: inherit; }
+html[data-theme="light"] .developer-toggle {
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  font-weight: 500;
+}
+
+/* Orient yourself: light paper card in light theme. */
+html[data-theme="light"] .map-block { background: #fffdf8; color: var(--ink); }
+html[data-theme="light"] .map-copy { background: #fffdf8; color: var(--ink); }
+html[data-theme="light"] .map-copy .eyebrow { color: var(--link-green); }
+html[data-theme="light"] .map-copy h3 { color: var(--ink); }
+html[data-theme="light"] .map-copy > p:not(.eyebrow) { color: var(--muted); }
+html[data-theme="light"] .map-copy small { color: var(--muted); }
+html[data-theme="light"] :where(.map-copy) a { color: var(--link-green) !important; }
+html[data-theme="light"] .map-copy .text-link {
+  border-color: var(--link-green);
+  background: transparent;
+  color: var(--link-green) !important;
+}
+html[data-theme="light"] .map-block iframe { filter: none; }
+
+/* Footer: light glass in light theme, dark glass in dark theme. */
+html[data-theme="light"] .site-footer {
+  background: rgba(255, 255, 255, .82);
+  color: #1c1c1e;
+  border-top-color: rgba(28, 28, 30, .12);
+}
+html[data-theme="light"] .site-footer > p,
+html[data-theme="light"] .site-credit { color: #3a3a3c; }
+html[data-theme="light"] .site-credit { border-top-color: rgba(28, 28, 30, .12); }
+html[data-theme="light"] .footer-mark .wordmark-text strong { color: #1c1c1e; }
+html[data-theme="light"] .footer-mark .wordmark-text small { color: #54545a; }
+html[data-theme="light"] .site-footer .back-top {
+  border-color: rgba(26, 95, 61, .28);
+  background: rgba(255, 255, 255, .8);
+  color: var(--link-green) !important;
+}
+html[data-theme="light"] .site-footer .developer-toggle { color: var(--link-green) !important; }
+html[data-theme="light"] .site-footer .developer-identity { border-bottom-color: rgba(28, 28, 30, .12); }
+html[data-theme="light"] .site-footer .developer-row + .developer-row { border-top-color: rgba(28, 28, 30, .12); }
