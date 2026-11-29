@@ -3038,52 +3038,52 @@ body { min-height: 100svh; }
 }
 
 /* ==========================================================================
-   v12 — LIGHT "BUILT TO BELONG" SECTION + GREEN LINK SYSTEM
+   v12 — LIGHT "BUILT TO BELONG" SECTION + BLUE LINK SYSTEM
    Light theme gives the story section a paper surface. Every link uses a
-   theme-aware green; filled buttons become green with white lettering.
+   theme-aware blue; filled buttons become blue with white lettering.
    ========================================================================== */
 
 :root {
-  --link-green: #1a5f3d;
-  --link-green-bright: #a7e8c4;
-  --link-green-deep: #176b42;
-  --link-green-glow: rgba(26, 95, 61, .16);
+  --link-blue: #005bb5;
+  --link-blue-bright: #8ec5ff;
+  --link-blue-deep: #0068d8;
+  --link-blue-glow: rgba(0, 104, 216, .14);
 }
 html[data-theme="dark"] {
-  --link-green: #7fd8a4;
-  --link-green-bright: #c2f0d4;
-  --link-green-deep: #1f6f48;
-  --link-green-glow: rgba(127, 216, 164, .18);
+  --link-blue: #6cb6ff;
+  --link-blue-bright: #a5d0ff;
+  --link-blue-deep: #0068d8;
+  --link-blue-glow: rgba(108, 182, 255, .18);
 }
 
-/* Story section: paper in light theme, ink text, green accent. */
+/* Story section: paper in light theme, ink text, blue accent. */
 html[data-theme="light"] .story-section { background: var(--paper-light); color: var(--ink); }
 html[data-theme="light"] .story-content h2,
 html[data-theme="light"] .story-content h2 em { color: var(--ink); }
-html[data-theme="light"] .story-content h2 em { color: var(--link-green) !important; }
+html[data-theme="light"] .story-content h2 em { color: var(--link-blue) !important; }
 html[data-theme="light"] .story-content .eyebrow,
-html[data-theme="light"] .story-content .section-index { color: var(--link-green); }
+html[data-theme="light"] .story-content .section-index { color: var(--link-blue); }
 html[data-theme="light"] .story-description { color: var(--muted); }
 html[data-theme="light"] .story-tab { color: var(--muted); border-color: rgba(26, 24, 21, .16); }
 html[data-theme="light"] .story-tab span { color: var(--muted); }
-html[data-theme="light"] .story-tab.is-active { color: var(--link-green); border-bottom-color: var(--link-green); }
-html[data-theme="light"] .story-tab.is-active span { color: var(--link-green); }
+html[data-theme="light"] .story-tab.is-active { color: var(--link-blue); border-bottom-color: var(--link-blue); }
+html[data-theme="light"] .story-tab.is-active span { color: var(--link-blue); }
 
-/* Every anchor is green: deep green on paper, bright green on dark panels. */
+/* Every anchor is blue: deep blue on paper, bright blue on dark panels. */
 html[data-theme="light"] a,
-html[data-theme="dark"] a { color: var(--link-green) !important; }
+html[data-theme="dark"] a { color: var(--link-blue) !important; }
 html[data-theme="light"] :where(.hero, .about-hero, .immersive, .heritage-section,
     .contact-section, .map-copy, .site-footer) a,
 html[data-theme="dark"] :where(.hero, .about-hero, .immersive, .heritage-section,
     .contact-section, .map-copy, .site-footer, .site-header) a {
-  color: var(--link-green-bright) !important;
+  color: var(--link-blue-bright) !important;
 }
 
-/* Green focus and hover states across the site. */
+/* Blue focus and hover states across the site. */
 html[data-theme="light"] :is(a, button, summary):focus-visible,
-html[data-theme="dark"] :is(a, button, summary):focus-visible { outline-color: var(--link-green-deep); }
+html[data-theme="dark"] :is(a, button, summary):focus-visible { outline-color: var(--link-blue-deep); }
 html[data-theme="light"] :is(a, button, summary):hover,
-html[data-theme="dark"] :is(a, button, summary):hover { color: var(--link-green-bright); }
+html[data-theme="dark"] :is(a, button, summary):hover { color: var(--link-blue-bright); }
 html[data-theme="light"] .site-nav > a:hover,
 html[data-theme="light"] .site-nav > a:focus-visible,
 html[data-theme="light"] .site-nav > a.is-current,
@@ -3092,17 +3092,17 @@ html[data-theme="dark"] .site-nav > a:hover,
 html[data-theme="dark"] .site-nav > a:focus-visible,
 html[data-theme="dark"] .site-nav > a.is-current,
 html[data-theme="dark"] .site-nav > a[aria-current="page"] {
-  background: var(--link-green-glow);
-  color: var(--link-green) !important;
+  background: var(--link-blue-glow);
+  color: var(--link-blue) !important;
 }
 
-/* Filled actions: green gradient with white text stays legible. */
+/* Filled actions: blue gradient with white text stays legible. */
 html[data-theme="light"] :is(.site-nav .nav-cta, .hero-actions a:first-child,
     .contact-action-primary, .visit-button, .checklist-print, .download-plan),
 html[data-theme="dark"] :is(.site-nav .nav-cta, .hero-actions a:first-child,
     .contact-action-primary, .visit-button, .checklist-print, .download-plan) {
   border-color: transparent !important;
-  background: linear-gradient(135deg, var(--link-green-deep), #10532f) !important;
+  background: linear-gradient(135deg, var(--link-blue-deep), #004ea8) !important;
   color: #fff !important;
 }
 html[data-theme="light"] :is(.hero-actions > .text-link, .about-hero-copy .text-link,
@@ -3110,7 +3110,7 @@ html[data-theme="light"] :is(.hero-actions > .text-link, .about-hero-copy .text-
 html[data-theme="dark"] :is(.hero-actions > .text-link, .about-hero-copy .text-link,
     .immersive .text-link) {
   border-color: transparent !important;
-  background: linear-gradient(135deg, var(--link-green-deep), #10532f) !important;
+  background: linear-gradient(135deg, var(--link-blue-deep), #004ea8) !important;
   color: #fff !important;
 }
 html[data-theme="light"] :is(.hero-actions > .text-link, .about-hero-copy .text-link,
@@ -3119,15 +3119,15 @@ html[data-theme="dark"] :is(.hero-actions > .text-link, .about-hero-copy .text-l
     .immersive .text-link) span { color: #fff !important; }
 
 /* Developer card sits on light glass in light theme, dark glass in dark. */
-html[data-theme="light"] .site-footer .developer-row { color: var(--link-green) !important; }
-html[data-theme="dark"] .site-footer .developer-row { color: var(--link-green-bright) !important; }
-html[data-theme="light"] .developer-toggle { color: var(--link-green-bright) !important; }
-html[data-theme="dark"] .developer-toggle { color: var(--link-green) !important; }
+html[data-theme="light"] .site-footer .developer-row { color: var(--link-blue) !important; }
+html[data-theme="dark"] .site-footer .developer-row { color: var(--link-blue-bright) !important; }
+html[data-theme="light"] .developer-toggle { color: var(--link-blue-bright) !important; }
+html[data-theme="dark"] .developer-toggle { color: var(--link-blue) !important; }
 
 /* ==========================================================================
    v13 — LIGHT ORIENT-YOURSELF + LIGHT FOOTER + BUTTON DISCLOSURE
    Final layer. In light theme the map panel and footer use bright paper
-   surfaces with dark green links. The developer credit is a real button.
+   surfaces with dark blue links. The developer credit is a real button.
    ========================================================================== */
 
 .developer-panel[hidden] { display: none !important; }
@@ -3141,15 +3141,15 @@ html[data-theme="light"] .developer-toggle {
 /* Orient yourself: light paper card in light theme. */
 html[data-theme="light"] .map-block { background: #fffdf8; color: var(--ink); }
 html[data-theme="light"] .map-copy { background: #fffdf8; color: var(--ink); }
-html[data-theme="light"] .map-copy .eyebrow { color: var(--link-green); }
+html[data-theme="light"] .map-copy .eyebrow { color: var(--link-blue); }
 html[data-theme="light"] .map-copy h3 { color: var(--ink); }
 html[data-theme="light"] .map-copy > p:not(.eyebrow) { color: var(--muted); }
 html[data-theme="light"] .map-copy small { color: var(--muted); }
-html[data-theme="light"] :where(.map-copy) a { color: var(--link-green) !important; }
+html[data-theme="light"] :where(.map-copy) a { color: var(--link-blue) !important; }
 html[data-theme="light"] .map-copy .text-link {
-  border-color: var(--link-green);
+  border-color: var(--link-blue);
   background: transparent;
-  color: var(--link-green) !important;
+  color: var(--link-blue) !important;
 }
 html[data-theme="light"] .map-block iframe { filter: none; }
 
@@ -3165,10 +3165,91 @@ html[data-theme="light"] .site-credit { border-top-color: rgba(28, 28, 30, .12);
 html[data-theme="light"] .footer-mark .wordmark-text strong { color: #1c1c1e; }
 html[data-theme="light"] .footer-mark .wordmark-text small { color: #54545a; }
 html[data-theme="light"] .site-footer .back-top {
-  border-color: rgba(26, 95, 61, .28);
+  border-color: rgba(0, 91, 181, .28);
   background: rgba(255, 255, 255, .8);
-  color: var(--link-green) !important;
+  color: var(--link-blue) !important;
 }
-html[data-theme="light"] .site-footer .developer-toggle { color: var(--link-green) !important; }
+html[data-theme="light"] .site-footer .developer-toggle { color: var(--link-blue) !important; }
 html[data-theme="light"] .site-footer .developer-identity { border-bottom-color: rgba(28, 28, 30, .12); }
 html[data-theme="light"] .site-footer .developer-row + .developer-row { border-top-color: rgba(28, 28, 30, .12); }
+
+/* ==========================================================================
+   v14 — LIGHT WORLD HERITAGE SECTION + BLUE LINKS AND BUTTONS
+   Final layer. Light theme gives section 06 a paper surface. All links,
+   filled actions and active controls now use an iOS-style blue.
+   ========================================================================== */
+
+/* Section 06: World heritage — light paper in light theme. */
+html[data-theme="light"] .heritage-section {
+  background: #fffdf8;
+  color: var(--ink);
+}
+html[data-theme="light"] .heritage-section h2,
+html[data-theme="light"] .heritage-section h2 em { color: var(--ink); }
+html[data-theme="light"] .heritage-section h2 em { color: var(--link-blue) !important; }
+html[data-theme="light"] .heritage-top .eyebrow,
+html[data-theme="light"] .heritage-section .section-index { color: var(--link-blue) !important; }
+html[data-theme="light"] .heritage-top .eyebrow::after { background: rgba(28, 28, 30, .16); }
+html[data-theme="light"] .heritage-top > p,
+html[data-theme="light"] .heritage-columns p { color: var(--muted); }
+html[data-theme="light"] .heritage-facts strong { color: var(--link-blue); }
+html[data-theme="light"] .heritage-section .visit-button {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, var(--link-blue-deep), #004ea8) !important;
+  color: #fff !important;
+}
+html[data-theme="light"] .heritage-section .visit-button span,
+html[data-theme="dark"] .heritage-section .visit-button span {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+/* Active controls: blue in both themes. */
+html[data-theme="light"] .photo-filter.is-active,
+html[data-theme="light"] .planner-option.is-active {
+  border-color: var(--link-blue) !important;
+  background: var(--link-blue) !important;
+  color: #fff !important;
+}
+html[data-theme="dark"] .photo-filter.is-active,
+html[data-theme="dark"] .planner-option.is-active {
+  border-color: var(--link-blue) !important;
+  background: var(--link-blue-deep) !important;
+  color: #fff !important;
+}
+html[data-theme="light"] :is(.photo-filter, .planner-option):not(.is-active):hover,
+html[data-theme="dark"] :is(.photo-filter, .planner-option):not(.is-active):hover {
+  border-color: var(--link-blue) !important;
+  color: var(--link-blue) !important;
+}
+html[data-theme="light"] .story-tab.is-active {
+  border-bottom-color: var(--link-blue) !important;
+  color: var(--link-blue) !important;
+}
+html[data-theme="dark"] .story-tab.is-active {
+  border-bottom-color: var(--link-blue-bright) !important;
+  color: var(--link-blue-bright) !important;
+}
+html[data-theme="light"] .theme-toggle { color: var(--link-blue) !important; border-color: rgba(0, 91, 181, .25) !important; }
+html[data-theme="dark"] .theme-toggle { color: var(--link-blue-bright) !important; border-color: rgba(165, 208, 255, .3) !important; }
+
+/* Icon/label spans inside filled blue buttons must stay white. */
+html[data-theme="light"] .download-plan span,
+html[data-theme="dark"] .download-plan span {
+  background: transparent !important;
+  color: #fff !important;
+}
+
+/* Remaining legacy green borders/hover fills follow the blue system. */
+html[data-theme="light"] :is(.contact-action, .text-link):where(:not(.visit-button)),
+html[data-theme="dark"] :is(.contact-action, .text-link):where(:not(.visit-button)) {
+  border-color: var(--link-blue) !important;
+}
+html[data-theme="light"] .essentials-chips a:hover,
+html[data-theme="light"] .essentials-chips a:focus-visible,
+html[data-theme="dark"] .essentials-chips a:hover,
+html[data-theme="dark"] .essentials-chips a:focus-visible {
+  border-color: var(--link-blue) !important;
+  background: var(--link-blue-deep) !important;
+  color: #fff !important;
+}
