@@ -2930,3 +2930,110 @@ html[data-theme="light"] .about-hero-copy .text-link span { color: #fff6e4; }
 
 /* Developer card labels need body-level contrast on light glass. */
 .developer-row span { color: var(--developer-label); }
+
+/* ==========================================================================
+   v11 — iOS 26 / MODERN IPHONE POLISH + SINGLE DEVELOPER LINK
+   Final layer. The footer now has one clickable "Developed by" link; pressing
+   it reveals the developer card. Interaction and surfaces follow current iOS
+   conventions: spring motion, thin glass borders, generous touch targets,
+   Dynamic Type friendly controls and reduced-motion support.
+   ========================================================================== */
+
+:root {
+  --ios-card-radius: 20px;
+  --ios-hairline: rgba(28, 28, 30, .08);
+  --ios-card-shadow: 0 12px 34px -22px rgba(20, 35, 70, .38);
+}
+html[data-theme="dark"] {
+  --ios-hairline: rgba(255, 255, 255, .09);
+  --ios-card-shadow: 0 12px 34px -22px rgba(0, 0, 0, .9);
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body { min-height: 100svh; }
+
+/* Native focus treatment wherever keyboard users land. */
+:where(a, button, select, summary, input, textarea):focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 3px;
+}
+
+/* Cards: rounded glass tiles with a hairline and a soft spring lift. */
+:where(.essential-card, .knowledge-card, .culture-entry, .stay-entry,
+       .media-card, .place-entry, .getting-grid article, .visit-grid article,
+       .faq-list details) {
+  border: 1px solid var(--ios-hairline);
+  border-radius: var(--ios-card-radius);
+  box-shadow: var(--ios-card-shadow);
+  transition: transform .45s var(--ios-ease), box-shadow .45s var(--ios-ease), border-color .45s var(--ios-ease);
+}
+:where(.essential-card, .place-entry, .media-card):hover {
+  transform: translateY(-3px);
+  border-color: rgba(10, 132, 255, .28);
+  box-shadow: 0 18px 42px -22px rgba(10, 132, 255, .42);
+}
+:where(.essential-photo, .place-photo, .photo-card img, .media-thumb img,
+       .karat-gallery img) { border-radius: 18px; }
+
+/* Controls: iOS-sized tap targets; 16px inputs avoid auto-zoom on iPhone. */
+:where(button, select, .theme-toggle, .menu-toggle, .back-top) { min-height: 40px; }
+@media (max-width: 700px) {
+  :where(input, select, textarea) { font-size: 16px; border-radius: 14px; }
+}
+
+/* Refined scrollbars keep long pages feeling native. */
+:where(html) { scrollbar-color: rgba(138, 138, 143, .5) transparent; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: rgba(138, 138, 143, .45); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Respect iOS Reduce Motion without losing accessibility cues. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* One footer link: "Developed by" opens the developer card. */
+.site-credit-label { display: none; }
+.developer-option > summary {
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: #8ec5ff;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  opacity: .95;
+}
+.developer-option > summary:hover { background: transparent; border-color: #fff; color: #fff; }
+.developer-option > summary:active { transform: scale(.98); }
+.developer-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px 10px;
+  border-bottom: 1px solid var(--dev-line);
+}
+.developer-identity strong { color: var(--dev-text); font-size: 13px; font-weight: 600; }
+.developer-identity span { color: var(--developer-label); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.developer-row + .developer-row { border-top: 1px solid var(--dev-line); }
+
+/* On phones the card stays attached to the link and never leaves the screen. */
+@media (max-width: 600px) {
+  .developer-panel {
+    position: absolute;
+    left: 0;
+    right: auto;
+    width: min(280px, calc(100vw - 32px));
+    min-width: 0;
+  }
+}
