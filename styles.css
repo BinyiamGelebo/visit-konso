@@ -3394,3 +3394,100 @@ html[data-theme="dark"] .site-footer .footer-info-chip { color: var(--link-blue-
 @media (max-width: 600px) {
   .site-footer .developer-panel { left: 0; right: auto; width: min(280px, calc(100vw - 52px)); }
 }
+
+/* ==========================================================================
+   v16 — IPHONE / CURRENT iOS TEXT, LAYOUT & TOUCH LOCK
+   Final layer. Fixes the phone-width chip overflow, raises every interactive
+   control to a 44pt tap target, lifts tiny labels to readable sizes, and gives
+   headings/body copy the native iOS system-font and spring-glass treatment.
+   ========================================================================== */
+
+:root { --ios-spring: cubic-bezier(.22, 1, .36, 1); }
+
+/* iOS system typography for both body and display text. */
+html[data-theme="light"] body,
+html[data-theme="dark"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html[data-theme="light"] :is(h1, h2, h3, h4, .wordmark-text strong,
+    .landscape-facts strong, .heritage-facts strong, .hero-facts strong),
+html[data-theme="dark"] :is(h1, h2, h3, h4, .wordmark-text strong,
+    .landscape-facts strong, .heritage-facts strong, .hero-facts strong) {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", "Segoe UI", sans-serif;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+html[data-theme="light"][lang="am"] :is(h1, h2, h3, h4),
+html[data-theme="dark"][lang="am"] :is(h1, h2, h3, h4) {
+  font-family: "Noto Serif Ethiopic", var(--serif);
+  letter-spacing: 0;
+}
+
+/* Glass surfaces get a crisp specular edge and springier press feedback. */
+:where(.site-header, .nav-drop-menu, .developer-panel, .footer-card,
+       .footer-info-chip, .essential-card, .culture-entry, .media-card) {
+  transition: transform .45s var(--ios-spring), box-shadow .45s var(--ios-spring),
+    border-color .3s var(--ios-spring), background .3s var(--ios-spring);
+}
+:where(a, button, select):active { transform: scale(.97); }
+:where(.hero-dots button, .photo-open):active { transform: none; }
+
+/* 44pt minimum tap targets for every primary touch control. */
+html[data-theme="light"] :is(.site-header .wordmark, .footer-mark, .site-nav a,
+    .menu-toggle, .theme-toggle, .header-tools select, .back-top,
+    .developer-toggle, .hero-pause, .place-entry > a, .photo-filter,
+    .planner-option, .download-plan),
+html[data-theme="dark"] :is(.site-header .wordmark, .footer-mark, .site-nav a,
+    .menu-toggle, .theme-toggle, .header-tools select, .back-top,
+    .developer-toggle, .hero-pause, .place-entry > a, .photo-filter,
+    .planner-option, .download-plan) { min-height: 44px; }
+html[data-theme="light"] :is(.menu-toggle, .theme-toggle, .header-tools select,
+    .back-top, .developer-toggle, .hero-pause, .place-entry > a,
+    .photo-filter, .planner-option, .download-plan),
+html[data-theme="dark"] :is(.menu-toggle, .theme-toggle, .header-tools select,
+    .back-top, .developer-toggle, .hero-pause, .place-entry > a,
+    .photo-filter, .planner-option, .download-plan) { min-width: 44px; }
+html[data-theme="light"] .hero-dots button,
+html[data-theme="dark"] .hero-dots button { width: 44px; height: 44px; min-width: 44px; }
+html[data-theme="light"] .hero-dots button.is-active,
+html[data-theme="dark"] .hero-dots button.is-active { width: 44px; }
+
+@media (max-width: 600px) {
+  html[data-theme="light"] :is(.text-link, .essentials-chips a, .stay-links a,
+      .profile-sources a, .visit-source, .visitor-principles > a),
+  html[data-theme="dark"] :is(.text-link, .essentials-chips a, .stay-links a,
+      .profile-sources a, .visit-source, .visitor-principles > a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Chips wrap instead of hiding links beyond the right edge. */
+  .essentials-chips { flex-wrap: wrap !important; overflow: visible !important; }
+  .essentials-chips a { white-space: normal; }
+
+  /* Readable iOS-level labels: no important text below 12px. */
+  :is(.eyebrow, .hero-welcome, .photo-category, .section-index, .cl-label,
+      .media-note, .essentials-note, .landscape-facts span, .visit-location,
+      .culture-entry a, .culture-note span, .map-copy small, .planner-note,
+      .itinerary-number, .about-facts span, .source-links a, .stay-note,
+      .karat-market-photo span, .profile-sources a, .visit-source,
+      .footer-meta-label, .footer-info-chip span, .developer-row span,
+      .developer-identity span) { font-size: 12px !important; }
+  :is(.hero-note, .scroll-cue) { font-size: 12px; }
+  .hero-stamp { font-size: 10px; }
+}
+
+/* Very small phones: keep the floating nav pill entirely on screen. */
+@media (max-width: 360px) {
+  html[data-theme="light"] .site-header,
+  html[data-theme="dark"] .site-header { padding: 0 8px; gap: 4px; }
+  #language-select { width: 58px; }
+  .menu-toggle { margin-left: 0; }
+}
