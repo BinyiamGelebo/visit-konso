@@ -3257,7 +3257,7 @@ html[data-theme="dark"] .essentials-chips a:focus-visible {
 /* ==========================================================================
    v15 — ROUNDED FOOTER CARD + THEME LOCK
    Final layer. The footer is one rounded glass card containing the brand,
-   visitor information chips and the Developed by button. All colors are
+   tagline, back-to-top control and the Developed by button. All colors are
    theme-scoped so light and dark stay readable.
    ========================================================================== */
 
@@ -3268,7 +3268,6 @@ html[data-theme="dark"] .essentials-chips a:focus-visible {
   --footer-card-text: #1c1c1e;
   --footer-card-muted: #54545a;
   --footer-chip-bg: rgba(255, 255, 255, .7);
-  --footer-chip-line: rgba(28, 28, 30, .1);
 }
 html[data-theme="dark"] {
   --footer-card-bg: rgba(32, 32, 36, .72);
@@ -3276,7 +3275,6 @@ html[data-theme="dark"] {
   --footer-card-text: #f5f5f7;
   --footer-card-muted: rgba(245, 245, 247, .72);
   --footer-chip-bg: rgba(255, 255, 255, .06);
-  --footer-chip-line: rgba(255, 255, 255, .1);
 }
 
 html[data-theme="light"] .site-footer,
@@ -3312,46 +3310,6 @@ html[data-theme="dark"] .site-footer .footer-card .wordmark-text strong { color:
 html[data-theme="light"] .site-footer .footer-card .wordmark-text small,
 html[data-theme="dark"] .site-footer .footer-card .wordmark-text small { color: var(--footer-card-muted); }
 
-.footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--footer-card-line);
-}
-.footer-meta-label {
-  margin-right: 2px;
-  color: var(--footer-card-muted);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-.footer-info-chip {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px 14px;
-  border: 1px solid var(--footer-chip-line);
-  border-radius: 14px;
-  background: var(--footer-chip-bg);
-  color: var(--link-blue) !important;
-  font-size: 12px;
-  text-decoration: none;
-  transition: transform .3s var(--ios-ease), border-color .3s var(--ios-ease);
-}
-html[data-theme="dark"] .footer-info-chip { color: var(--link-blue-bright) !important; }
-.footer-info-chip:hover { transform: translateY(-2px); border-color: var(--link-blue); }
-.footer-info-chip span {
-  color: var(--footer-card-muted);
-  font-size: 9px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.footer-info-chip strong { color: inherit; font-size: 12px; font-weight: 600; }
-
 html[data-theme="light"] .site-footer .site-credit,
 html[data-theme="dark"] .site-footer .site-credit {
   display: flex;
@@ -3377,17 +3335,12 @@ html[data-theme="dark"] .site-footer .back-top { color: var(--link-blue-bright) 
   .footer-tagline { width: 100%; }
   .footer-main .back-top { position: absolute; right: clamp(20px, 3vw, 32px); top: clamp(20px, 3vw, 32px); margin: 0; }
   .footer-card { position: relative; }
-  .footer-meta { gap: 8px; }
   html[data-theme="light"] .site-footer .site-credit,
   html[data-theme="dark"] .site-footer .site-credit { justify-content: flex-start; }
 }
 @media (max-width: 600px) {
   .developer-panel { left: auto; right: 0; width: min(280px, calc(100vw - 52px)); }
 }
-
-/* Footer chips override the global dark-panel link rule in light theme. */
-html[data-theme="light"] .site-footer .footer-info-chip { color: var(--link-blue) !important; }
-html[data-theme="dark"] .site-footer .footer-info-chip { color: var(--link-blue-bright) !important; }
 
 /* The disclosure card is right-aligned so it always stays on screen. */
 .site-footer .developer-panel { left: auto; right: 0; }
@@ -3430,7 +3383,7 @@ html[data-theme="dark"][lang="am"] :is(h1, h2, h3, h4) {
 
 /* Glass surfaces get a crisp specular edge and springier press feedback. */
 :where(.site-header, .nav-drop-menu, .developer-panel, .footer-card,
-       .footer-info-chip, .essential-card, .culture-entry, .media-card) {
+       .essential-card, .culture-entry, .media-card) {
   transition: transform .45s var(--ios-spring), box-shadow .45s var(--ios-spring),
     border-color .3s var(--ios-spring), background .3s var(--ios-spring);
 }
@@ -3478,8 +3431,7 @@ html[data-theme="dark"] .hero-dots button.is-active { width: 44px; }
       .culture-entry a, .culture-note span, .map-copy small, .planner-note,
       .itinerary-number, .about-facts span, .source-links a, .stay-note,
       .karat-market-photo span, .profile-sources a, .visit-source,
-      .footer-meta-label, .footer-info-chip span, .developer-row span,
-      .developer-identity span) { font-size: 12px !important; }
+      .developer-row span, .developer-identity span) { font-size: 12px !important; }
   :is(.hero-note, .scroll-cue) { font-size: 12px; }
   .hero-stamp { font-size: 10px; }
 }
