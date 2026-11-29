@@ -2757,3 +2757,176 @@ html[data-theme="dark"] :is(.header-tools select, .theme-toggle, .menu-toggle) {
   .essentials-chips::-webkit-scrollbar { display: none; }
   .site-footer { row-gap: 14px; }
 }
+
+/* ==========================================================================
+   v9 — iOS 26 FINAL POLISH, TEXT CONTRAST & DEVELOPER DISCLOSURE
+   Last layer. Keeps every text legible in light + dark and adds the native
+   <details> developer card in the footer.
+   ========================================================================== */
+
+:root {
+  --ios-safe-top: env(safe-area-inset-top, 0px);
+  --ios-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --dev-glass: rgba(255, 255, 255, .84);
+  --dev-line: rgba(28, 28, 30, .10);
+  --dev-text: #1c1c1e;
+  --dev-muted: #6e6e73;
+}
+html[data-theme="dark"] {
+  --dev-glass: rgba(32, 32, 36, .86);
+  --dev-line: rgba(255, 255, 255, .12);
+  --dev-text: #f5f5f7;
+  --dev-muted: #a1a1a6;
+}
+
+/* Native iOS typography, safe-area spacing and tap behaviour. */
+html { -webkit-tap-highlight-color: transparent; }
+html[data-theme="light"] body,
+html[data-theme="dark"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", Manrope, sans-serif;
+}
+:is(h1, h2, h3, h4) { text-wrap: balance; }
+p { text-wrap: pretty; }
+button, input, select, textarea { font: inherit; }
+html[data-theme="light"] .site-header,
+html[data-theme="dark"] .site-header { top: calc(12px + var(--ios-safe-top)); }
+html[data-theme="light"] .site-footer,
+html[data-theme="dark"] .site-footer { padding-bottom: calc(25px + var(--ios-safe-bottom)); }
+@media (max-width: 700px) {
+  html[data-theme="light"] .site-header,
+  html[data-theme="dark"] .site-header { top: calc(8px + var(--ios-safe-top)); }
+}
+
+/* CONTRAST — dark surfaces keep light text in BOTH themes. */
+html[data-theme="light"] .site-footer,
+html[data-theme="dark"] .site-footer { color: #f5f5f7; }
+html[data-theme="light"] .site-footer > p,
+html[data-theme="dark"] .site-footer > p { color: rgba(245, 245, 247, .76); }
+html[data-theme="light"] .site-credit,
+html[data-theme="dark"] .site-credit,
+html[data-theme="light"] .site-credit a,
+html[data-theme="dark"] .site-credit a { color: #f5f5f7; }
+html[data-theme="light"] .site-credit a:hover,
+html[data-theme="dark"] .site-credit a:hover { color: #8ec5ff; }
+
+html[data-theme="light"] .place-entry h3,
+html[data-theme="dark"] .place-entry h3,
+html[data-theme="light"] .place-entry p,
+html[data-theme="dark"] .place-entry p { color: #fff6e4; }
+html[data-theme="light"] .place-number,
+html[data-theme="dark"] .place-number { color: #e3b563; }
+
+html[data-theme="light"] .immersive h2,
+html[data-theme="dark"] .immersive h2,
+html[data-theme="light"] .story-content h2,
+html[data-theme="dark"] .story-content h2,
+html[data-theme="light"] .heritage-section h2,
+html[data-theme="dark"] .heritage-section h2 { color: #fff6e4; }
+html[data-theme="light"] .story-content .eyebrow,
+html[data-theme="dark"] .story-content .eyebrow,
+html[data-theme="light"] .heritage-top .eyebrow,
+html[data-theme="dark"] .heritage-top .eyebrow { color: #e3b563; }
+
+html[data-theme="light"] .about-lede,
+html[data-theme="dark"] .about-lede,
+html[data-theme="light"] .about-hero-copy .eyebrow,
+html[data-theme="dark"] .about-hero-copy .eyebrow { color: #f1e7d5; }
+
+html[data-theme="light"] .about-hero-copy .text-link span,
+html[data-theme="dark"] .about-hero-copy .text-link span,
+html[data-theme="light"] .hero-copy > .text-link span,
+html[data-theme="dark"] .hero-copy > .text-link span,
+html[data-theme="light"] .hero-actions > .text-link span,
+html[data-theme="dark"] .hero-actions > .text-link span,
+html[data-theme="light"] .immersive .text-link span,
+html[data-theme="dark"] .immersive .text-link span { color: #1c1c1e; }
+
+/* Developer card: native <details> with an iOS popover surface. */
+.site-credit { align-items: center; }
+.developer-option { position: relative; display: inline-flex; }
+.developer-option > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid rgba(245, 245, 247, .28);
+  border-radius: var(--ios-pill);
+  background: rgba(255, 255, 255, .08);
+  color: #f5f5f7;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  cursor: pointer;
+  list-style: none;
+  transition: background .25s var(--ios-ease), border-color .25s var(--ios-ease), transform .25s var(--ios-ease);
+}
+.developer-option > summary::-webkit-details-marker { display: none; }
+.developer-option > summary:hover { background: rgba(10, 132, 255, .24); border-color: rgba(142, 197, 255, .55); }
+.developer-option > summary:active { transform: scale(.96); }
+.developer-option > summary:focus-visible { outline: 2px solid #8ec5ff; outline-offset: 2px; }
+.developer-chevron { font-size: 14px; line-height: 1; transition: transform .3s var(--ios-ease); }
+.developer-option[open] .developer-chevron { transform: rotate(180deg); }
+.developer-panel {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 70;
+  width: max-content;
+  min-width: 244px;
+  padding: 8px;
+  border: 1px solid var(--dev-line);
+  border-radius: 16px;
+  background: var(--dev-glass);
+  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .5);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+}
+html[data-theme="light"] .site-credit .developer-row,
+html[data-theme="dark"] .site-credit .developer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--dev-text);
+  text-decoration: none;
+}
+.developer-row + .developer-row { border-top: 1px solid var(--dev-line); border-radius: 0 0 10px 10px; }
+.developer-row:hover { background: rgba(10, 132, 255, .12); }
+.developer-row span { color: var(--dev-muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.developer-row strong { font-size: 12.5px; font-weight: 600; }
+@media (max-width: 600px) { .developer-panel { left: auto; right: 0; } }
+
+/* ==========================================================================
+   v10 — FINAL CONTRAST LOCK
+   Last word on readable text. Dark theme already passes; these rules make
+   the light theme just as legible on the site's dark photographic surfaces.
+   ========================================================================== */
+
+:root { --nav-accent: #0064d2; --developer-label: #46464b; }
+html[data-theme="dark"] { --nav-accent: #8ec5ff; --developer-label: #a1a1a6; }
+
+/* Footer wordmark must invert with its dark surface in both themes. */
+html[data-theme="light"] .footer-mark .wordmark-text strong,
+html[data-theme="dark"] .footer-mark .wordmark-text strong { color: #f5f5f7; }
+html[data-theme="light"] .footer-mark .wordmark-text small,
+html[data-theme="dark"] .footer-mark .wordmark-text small { color: rgba(245, 245, 247, .74); }
+
+/* Display headings on photographic hero surfaces stay cream, not ink. */
+html[data-theme="light"] .about-hero-copy h1,
+html[data-theme="dark"] .about-hero-copy h1 { color: #fff6e4; }
+
+/* Warm accents: deep enough for paper, bright enough for dark panels. */
+html[data-theme="light"] .section-index,
+html[data-theme="light"] h2 em { color: #7a4310; }
+html[data-theme="light"] :is(.story-content, .heritage-section, .immersive) :is(.section-index, h2 em),
+html[data-theme="dark"] :is(.story-content, .heritage-section, .immersive) :is(.section-index, h2 em) { color: #ffd07a; }
+html[data-theme="light"] .story-content .eyebrow,
+html[data-theme="dark"] .story-content .eyebrow { color: #ffd07a; }
+
+/* The About hero's gold pill is dark in light theme: invert its text. */
+html[data-theme="light"] .about-hero-copy .text-link,
+html[data-theme="light"] .about-hero-copy .text-link span { color: #fff6e4; }
+
+/* Developer card labels need body-level contrast on light glass. */
+.developer-row span { color: var(--developer-label); }
