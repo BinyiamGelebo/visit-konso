@@ -1697,3 +1697,240 @@ html[data-theme="dark"] .contact-action-primary {
   html[data-theme="light"] .wordmark-text strong,
   html[data-theme="dark"] .wordmark-text strong { font-size: 14px; }
 }
+
+/* ==========================================================================
+   v7 — iOS 26 "LIQUID GLASS" INTERFACE SYSTEM
+   Loaded last. Translucent materials, squircle geometry, system typography,
+   vibrant accents and spring-based motion. Applies to every page and theme.
+   ========================================================================== */
+
+:root {
+  --ios-blue: #0a84ff;
+  --ios-indigo: #5e5ce6;
+  --ios-teal: #30b0c7;
+  --ios-pink: #ff375f;
+  --ios-green: #34c759;
+  --ios-orange: #ff9f0a;
+  --ios-radius-sm: 14px;
+  --ios-radius: 22px;
+  --ios-radius-lg: 30px;
+  --ios-pill: 999px;
+  --ios-ease: cubic-bezier(.32, .72, 0, 1);
+  --ios-glass: rgba(255, 255, 255, .62);
+  --ios-glass-line: rgba(255, 255, 255, .78);
+  --ios-glass-shadow: 0 18px 50px -24px rgba(24, 42, 79, .45), inset 0 1px 0 rgba(255, 255, 255, .7);
+  --ios-text: #1c1c1e;
+  --ios-muted: #5b5b60;
+}
+html[data-theme="dark"] {
+  --ios-glass: rgba(30, 30, 34, .62);
+  --ios-glass-line: rgba(255, 255, 255, .12);
+  --ios-glass-shadow: 0 18px 50px -24px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .07);
+  --ios-text: #f5f5f7;
+  --ios-muted: #a1a1a6;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+html[data-theme="light"] body,
+html[data-theme="dark"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", Manrope, sans-serif;
+  color: var(--ios-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html[data-theme="light"] body {
+  background:
+    radial-gradient(900px 560px at 6% -6%, rgba(10, 132, 255, .20), transparent 62%),
+    radial-gradient(820px 520px at 96% 0%, rgba(94, 92, 230, .18), transparent 60%),
+    radial-gradient(760px 520px at 50% 46%, rgba(255, 159, 10, .10), transparent 65%),
+    #f5f5f7;
+  background-attachment: fixed;
+}
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(900px 560px at 6% -8%, rgba(10, 132, 255, .24), transparent 62%),
+    radial-gradient(820px 520px at 96% 0%, rgba(94, 92, 230, .20), transparent 60%),
+    radial-gradient(700px 500px at 50% 50%, rgba(255, 159, 10, .08), transparent 65%),
+    #0b0b0f;
+  background-attachment: fixed;
+}
+::selection { background: rgba(10, 132, 255, .28); }
+
+/* Display type: tighter tracking, calmer weight, iOS-like rhythm. */
+:is(.hero h1, .about-hero h1, .section-heading h2, .places-heading h2, .culture-intro h2,
+    .essentials-head h2, .photo-heading h2, .story-content h2, .visit-grid h2,
+    .karat-intro h2, .gesergiyo-copy h2, .about-map-heading h2, .about-sources h2,
+    .about-photo-heading h2, .immersive h2, .media-heading h2) {
+  letter-spacing: -.035em;
+  line-height: 1.04;
+  font-weight: 600;
+}
+html[data-theme="light"] :is(h1, h2, h3, h4) { color: var(--ios-text); }
+html[data-theme="dark"] :is(h1, h2, h3, h4) { color: var(--ios-text); }
+
+/* Floating frosted navigation pill. */
+html[data-theme="light"] .site-header,
+html[data-theme="dark"] .site-header {
+  top: 14px;
+  height: 62px;
+  padding: 0 16px;
+  border: 1px solid var(--ios-glass-line);
+  border-radius: var(--ios-radius);
+  background: var(--ios-glass);
+  box-shadow: var(--ios-glass-shadow);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+}
+html[data-theme="light"] .site-header.is-scrolled { background: rgba(255, 255, 255, .78); }
+html[data-theme="dark"] .site-header.is-scrolled { background: rgba(30, 30, 34, .78); }
+.wordmark-mark, .wordmark-photo { border-radius: 12px; }
+.site-nav a { padding: 8px 13px; border-radius: var(--ios-pill); }
+.site-nav a:not(.nav-cta)::after { display: none; }
+.site-nav a:hover, .site-nav a:focus-visible { background: rgba(10, 132, 255, .10); color: var(--ios-blue); }
+.nav-drop-menu {
+  border: 1px solid var(--ios-glass-line);
+  border-radius: 18px;
+  background: var(--ios-glass);
+  box-shadow: var(--ios-glass-shadow);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+.header-tools select, .theme-toggle, .menu-toggle {
+  border: 1px solid var(--ios-glass-line);
+  border-radius: var(--ios-pill);
+  background: rgba(255, 255, 255, .55);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+html[data-theme="dark"] :is(.header-tools select, .theme-toggle, .menu-toggle) {
+  background: rgba(255, 255, 255, .09);
+  color: var(--ios-text);
+}
+
+/* Primary actions: vibrant gradient pill with a soft glow. */
+:is(.site-nav .nav-cta, .hero-actions a:first-child, .contact-action-primary) {
+  border: 0 !important;
+  border-radius: var(--ios-pill) !important;
+  background: linear-gradient(135deg, var(--ios-blue), var(--ios-indigo)) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 24px -12px rgba(10, 132, 255, .9);
+}
+
+/* Glass surfaces across every card, panel and dialog. */
+:is(.essential-card, .culture-entry, .knowledge-card, .media-card, .faq-list details,
+    .stay-entry, .trip-planner, .people-profile, .visitor-checklist, .visitor-principles,
+    .contact-card, .karat-gallery figure, .profile-sources) {
+  border: 1px solid var(--ios-glass-line) !important;
+  border-radius: var(--ios-radius) !important;
+  background: var(--ios-glass) !important;
+  box-shadow: var(--ios-glass-shadow);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  transition: transform .5s var(--ios-ease), box-shadow .5s var(--ios-ease), border-color .3s;
+}
+:is(.essential-card, .culture-entry, .knowledge-card, .media-card, .stay-entry,
+    .karat-gallery figure):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 60px -28px rgba(10, 42, 90, .55), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+
+/* Media: squircle frames with a restrained parallax zoom. */
+:is(.place-entry, .photo-card, .karat-gallery figure, .landscape-collage figure,
+    .hero-image, .about-hero-image, .story-image-wrap, .media-thumb, .karat-market-photo) {
+  border-radius: var(--ios-radius);
+  overflow: hidden;
+}
+:is(.essential-photo, .place-photo, .photo-card img, .karat-gallery img, .media-thumb img) {
+  border-radius: var(--ios-radius-sm);
+  transition: transform .7s var(--ios-ease);
+}
+:is(.photo-card, .place-entry):hover img { transform: scale(1.045); }
+
+/* Chips, filters and quiet controls become pills. */
+:is(.essentials-chips a, .photo-filter, .contact-action, .ghost-link, .back-top,
+    .download-plan, .checklist-print) {
+  border: 1px solid var(--ios-glass-line);
+  border-radius: var(--ios-pill);
+  background: rgba(255, 255, 255, .58);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  transition: background .3s var(--ios-ease), color .3s var(--ios-ease), transform .3s var(--ios-ease);
+}
+html[data-theme="dark"] :is(.essentials-chips a, .photo-filter, .contact-action,
+    .ghost-link, .back-top, .download-plan, .checklist-print) {
+  background: rgba(255, 255, 255, .08);
+  color: var(--ios-text);
+}
+:is(.essentials-chips a, .photo-filter, .contact-action, .ghost-link):hover {
+  background: rgba(10, 132, 255, .14);
+  color: var(--ios-blue);
+}
+.photo-filter[aria-pressed="true"] {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--ios-blue), var(--ios-indigo));
+  color: #fff;
+}
+:is(.essentials-chips a, .photo-filter, .contact-action):active { transform: scale(.96); }
+
+/* Native-feeling form controls. */
+:is(input, select, textarea) {
+  border: 1px solid var(--ios-glass-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .6);
+  color: var(--ios-text);
+}
+html[data-theme="dark"] :is(input, select, textarea) {
+  background: rgba(255, 255, 255, .08);
+  color: var(--ios-text);
+}
+
+/* Photo lightbox and footer use the same material. */
+.photo-viewer {
+  border: 1px solid var(--ios-glass-line);
+  border-radius: var(--ios-radius-lg);
+  background: rgba(24, 24, 28, .84);
+  box-shadow: 0 40px 100px -30px #000;
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+}
+.photo-viewer::backdrop { background: rgba(8, 8, 12, .66); backdrop-filter: blur(10px); }
+.photo-viewer-close {
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: var(--ios-pill);
+  background: rgba(255, 255, 255, .12);
+}
+.site-footer {
+  border-top: 1px solid var(--ios-glass-line);
+  background: rgba(255, 255, 255, .42);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+html[data-theme="dark"] .site-footer { background: rgba(20, 20, 24, .55); }
+
+/* iOS-like focus rings and scrollbars. */
+:focus-visible { outline: 3px solid rgba(10, 132, 255, .55); outline-offset: 3px; }
+* { scrollbar-width: thin; scrollbar-color: rgba(10, 132, 255, .45) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: var(--ios-pill);
+  background: rgba(10, 132, 255, .38);
+  background-clip: content-box;
+}
+
+@media (max-width: 700px) {
+  html[data-theme="light"] .site-header,
+  html[data-theme="dark"] .site-header { top: 10px; height: 56px; border-radius: 18px; }
+  :is(.essential-card, .culture-entry, .knowledge-card, .media-card, .stay-entry,
+      .trip-planner, .people-profile, .contact-card, .karat-gallery figure,
+      .place-entry, .photo-card) { border-radius: 18px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
