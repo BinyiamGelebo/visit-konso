@@ -3037,3 +3037,90 @@ body { min-height: 100svh; }
     min-width: 0;
   }
 }
+
+/* ==========================================================================
+   v12 — LIGHT "BUILT TO BELONG" SECTION + GREEN LINK SYSTEM
+   Light theme gives the story section a paper surface. Every link uses a
+   theme-aware green; filled buttons become green with white lettering.
+   ========================================================================== */
+
+:root {
+  --link-green: #1a5f3d;
+  --link-green-bright: #a7e8c4;
+  --link-green-deep: #176b42;
+  --link-green-glow: rgba(26, 95, 61, .16);
+}
+html[data-theme="dark"] {
+  --link-green: #7fd8a4;
+  --link-green-bright: #c2f0d4;
+  --link-green-deep: #1f6f48;
+  --link-green-glow: rgba(127, 216, 164, .18);
+}
+
+/* Story section: paper in light theme, ink text, green accent. */
+html[data-theme="light"] .story-section { background: var(--paper-light); color: var(--ink); }
+html[data-theme="light"] .story-content h2,
+html[data-theme="light"] .story-content h2 em { color: var(--ink); }
+html[data-theme="light"] .story-content h2 em { color: var(--link-green) !important; }
+html[data-theme="light"] .story-content .eyebrow,
+html[data-theme="light"] .story-content .section-index { color: var(--link-green); }
+html[data-theme="light"] .story-description { color: var(--muted); }
+html[data-theme="light"] .story-tab { color: var(--muted); border-color: rgba(26, 24, 21, .16); }
+html[data-theme="light"] .story-tab span { color: var(--muted); }
+html[data-theme="light"] .story-tab.is-active { color: var(--link-green); border-bottom-color: var(--link-green); }
+html[data-theme="light"] .story-tab.is-active span { color: var(--link-green); }
+
+/* Every anchor is green: deep green on paper, bright green on dark panels. */
+html[data-theme="light"] a,
+html[data-theme="dark"] a { color: var(--link-green) !important; }
+html[data-theme="light"] :where(.hero, .about-hero, .immersive, .heritage-section,
+    .contact-section, .map-copy, .site-footer) a,
+html[data-theme="dark"] :where(.hero, .about-hero, .immersive, .heritage-section,
+    .contact-section, .map-copy, .site-footer, .site-header) a {
+  color: var(--link-green-bright) !important;
+}
+
+/* Green focus and hover states across the site. */
+html[data-theme="light"] :is(a, button, summary):focus-visible,
+html[data-theme="dark"] :is(a, button, summary):focus-visible { outline-color: var(--link-green-deep); }
+html[data-theme="light"] :is(a, button, summary):hover,
+html[data-theme="dark"] :is(a, button, summary):hover { color: var(--link-green-bright); }
+html[data-theme="light"] .site-nav > a:hover,
+html[data-theme="light"] .site-nav > a:focus-visible,
+html[data-theme="light"] .site-nav > a.is-current,
+html[data-theme="light"] .site-nav > a[aria-current="page"],
+html[data-theme="dark"] .site-nav > a:hover,
+html[data-theme="dark"] .site-nav > a:focus-visible,
+html[data-theme="dark"] .site-nav > a.is-current,
+html[data-theme="dark"] .site-nav > a[aria-current="page"] {
+  background: var(--link-green-glow);
+  color: var(--link-green) !important;
+}
+
+/* Filled actions: green gradient with white text stays legible. */
+html[data-theme="light"] :is(.site-nav .nav-cta, .hero-actions a:first-child,
+    .contact-action-primary, .visit-button, .checklist-print, .download-plan),
+html[data-theme="dark"] :is(.site-nav .nav-cta, .hero-actions a:first-child,
+    .contact-action-primary, .visit-button, .checklist-print, .download-plan) {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, var(--link-green-deep), #10532f) !important;
+  color: #fff !important;
+}
+html[data-theme="light"] :is(.hero-actions > .text-link, .about-hero-copy .text-link,
+    .immersive .text-link),
+html[data-theme="dark"] :is(.hero-actions > .text-link, .about-hero-copy .text-link,
+    .immersive .text-link) {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, var(--link-green-deep), #10532f) !important;
+  color: #fff !important;
+}
+html[data-theme="light"] :is(.hero-actions > .text-link, .about-hero-copy .text-link,
+    .immersive .text-link) span,
+html[data-theme="dark"] :is(.hero-actions > .text-link, .about-hero-copy .text-link,
+    .immersive .text-link) span { color: #fff !important; }
+
+/* Developer card sits on light glass in light theme, dark glass in dark. */
+html[data-theme="light"] .site-footer .developer-row { color: var(--link-green) !important; }
+html[data-theme="dark"] .site-footer .developer-row { color: var(--link-green-bright) !important; }
+html[data-theme="light"] .developer-option > summary { color: var(--link-green-bright) !important; }
+html[data-theme="dark"] .developer-option > summary { color: var(--link-green) !important; }
