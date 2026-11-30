@@ -18,7 +18,7 @@
   const nav = (h) => `.site-nav a[href="${h}"]:not(.nav-drop-toggle)`;
   const OM = [
     [nav("#places"), "Iddoowwan"], [nav("#culture"), "Aadaa fi jireenya"], [nav("#people"), "Uummata"], [nav("#heritage"), "Dhaala"],
-    [nav("#getting-there"), "Akkaataa ga'umsaa"], [nav("#contact"), "Nu qunnamaa"], [`${nav("#visit")}:not(.nav-cta)`, "Daawwannaa karoorsi"], [nav("#karat"), "Kaaraatii fi bakka bultii"], [nav("about.html"), "Waa'ee Konsoo"],
+    [nav("#getting-there"), "Akkaataa ga'umsaa"], [nav("#map"), "Kaartaa"], [nav("#gallery"), "Galerii"], [nav("#contact"), "Nu qunnamaa"], [`${nav("#visit")}:not(.nav-cta)`, "Daawwannaa karoorsi"], [nav("#karat"), "Kaaraatii fi bakka bultii"], [nav("about.html"), "Waa'ee Konsoo"],
     ["#hero-title", "Dinqii Konsoo<br>Argadhu", 1],
     [".hero-intro", "Konsoo beeki: iddoo tarrisiiwwan dhagaa, gandoonni walitti dhiyaatan fi beekumsi dhaloota irraa dhaloota dabarfame seenaa ammallee itti dubbatan."],
     [".hero-actions .text-link", "Lafa jiru ilaali"],
