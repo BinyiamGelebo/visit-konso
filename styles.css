@@ -3499,3 +3499,15 @@ html[data-theme="dark"][lang="om"] :is(h1, h2, h3, h4, .wordmark-text strong,
     .landscape-facts strong, .heritage-facts strong, .hero-facts strong) {
   font-family: var(--serif);
 }
+
+/* ==========================================================================
+   v19 — SMALL-PHONE NAV / STORY FIT
+   Afaan Oromoo tab labels are longer than English. Let them wrap instead of
+   forcing the story grid wider than the viewport, which also keeps the
+   floating header and its mobile menu panel fully on screen at 320px.
+   ========================================================================== */
+.story-tab { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  .story-tab { padding: 14px 6px; font-size: 12px; }
+  .story-tab + .story-tab { padding-left: 6px; }
+}

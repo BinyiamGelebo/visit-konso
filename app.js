@@ -86,7 +86,6 @@ const amharicCopy = {
     ".footer-tagline": "በደቡባዊ ኢትዮጵያ የሚገኝ ሕያው የባህል መልክዓ ምድር።"
   },
   first: {
-    ".site-nav .nav-cta": "ኮንሶን ያስሱ ",
     ".hero-actions > .text-link": "መልክዓ ምድሩን ይወቁ ",
     ".section-heading > .eyebrow": "መልክዓ ምድሩ",
     ".landscape-body > a": "ኮንሶን ይበልጥ ይወቁ ",
