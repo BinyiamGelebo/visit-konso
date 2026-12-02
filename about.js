@@ -23,6 +23,15 @@ function writePreference(key, value) {
   }
 }
 
+function refreshMenuLabel() {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  const language = document.documentElement.lang;
+  menuToggle.setAttribute("aria-label", language === "am"
+    ? (isOpen ? "ምናሌውን ዝጋ" : "ምናሌውን ክፈት")
+    : language === "om" ? (isOpen ? "Baafata cufi" : "Baafata bani")
+    : (isOpen ? "Close navigation" : "Open navigation"));
+}
+
 function setLanguage(language) {
   if (!["en", "am", "om"].includes(language)) language = "en";
   document.documentElement.lang = language;
@@ -42,7 +51,7 @@ function setLanguage(language) {
   languageSelect.setAttribute("aria-label", language === "am" ? "ቋንቋ" : language === "om" ? "Afaan" : "Language");
   siteNav.setAttribute("aria-label", language === "am" ? "ዋና ምናሌ" : language === "om" ? "Baafata ijoo" : "Main navigation");
   document.querySelector(".back-top").setAttribute("aria-label", language === "am" ? "ወደ ላይ ይመለሱ" : language === "om" ? "Gara gubbaatti deebi’i" : "Back to top");
-  menuToggle.setAttribute("aria-label", language === "am" ? "ምናሌውን ክፈት" : language === "om" ? "Baafata bani" : "Open navigation");
+  refreshMenuLabel();
   themeToggle.setAttribute("aria-label", language === "am"
     ? (document.documentElement.dataset.theme === "dark" ? "ወደ ብርሃን ገጽታ ይቀይሩ" : "ወደ ጨለማ ገጽታ ይቀይሩ")
     : language === "om" ? (document.documentElement.dataset.theme === "dark" ? "Gara ifaatti jijjiiri" : "Gara dukkanaatti jijjiiri")
@@ -75,24 +84,28 @@ function setTheme(theme) {
 languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
 themeToggle.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  menuToggle.setAttribute("aria-label", document.documentElement.lang === "am"
-    ? (isOpen ? "ምናሌውን ክፈት" : "ምናሌውን ዝጋ")
-    : document.documentElement.lang === "om" ? (isOpen ? "Baafata bani" : "Baafata cufi")
-    : (isOpen ? "Open navigation" : "Close navigation"));
-  siteNav.classList.toggle("is-open", !isOpen);
-});
+function setMenuOpen(open, restoreFocus = false) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+  refreshMenuLabel();
+  siteNav.classList.toggle("is-open", open);
+  document.body.classList.toggle("nav-open", open);
+  if (!open && restoreFocus) menuToggle.focus();
+}
 
+menuToggle.addEventListener("click", () => setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true"));
 siteNav.addEventListener("click", (event) => {
-  if (!event.target.closest("a")) return;
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", document.documentElement.lang === "am"
-    ? "ምናሌውን ክፈት"
-    : document.documentElement.lang === "om" ? "Baafata bani" : "Open navigation");
-  siteNav.classList.remove("is-open");
+  if (event.target.closest("a")) setMenuOpen(false);
 });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") setMenuOpen(false, true);
+});
+document.addEventListener("click", (event) => {
+  if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+  if (siteNav.contains(event.target) || menuToggle.contains(event.target)) return;
+  setMenuOpen(false);
+});
+const menuQuery = window.matchMedia("(max-width: 1300px)");
+menuQuery.addEventListener?.("change", () => { if (!menuQuery.matches) setMenuOpen(false); });
 
 setTheme(readPreference("konso-theme", "dark"));
 setLanguage(readPreference("konso-language", "en"));

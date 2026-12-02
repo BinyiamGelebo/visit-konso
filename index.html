@@ -22,15 +22,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;family=Noto+Sans+Ethiopic:wght@400..700&amp;family=Noto+Serif+Ethiopic:wght@400..700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;family=Noto+Sans+Ethiopic:wght@400..700&amp;family=Noto+Serif+Ethiopic:wght@400..700&amp;display=swap" rel="stylesheet"></noscript>
     <link rel="preload" as="image" fetchpriority="high" href="images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84-1024.webp" imagesrcset="images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84-480.webp 480w, images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84-720.webp 720w, images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84-1024.webp 1024w, images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84-1200.webp 1200w, images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84.webp 1600w" imagesizes="100vw">
-    <link rel="stylesheet" href="styles.css?v=20261130p">
-    <script src="app.js?v=20261130p" defer></script>
-    <script src="om.js?v=20261130p" defer></script>
-    <script src="enhancements.js?v=20261130p" defer></script>
-    <script src="essentials.js?v=20261130p" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261202a">
+    <script src="app.js?v=20261202a" defer></script>
+    <script src="om.js?v=20261202a" defer></script>
+    <script src="enhancements.js?v=20261202a" defer></script>
+    <script src="essentials.js?v=20261202a" defer></script>
     <script src="adsense.js?v=20261117c" defer></script>
-    <script src="pwa-register.js?v=20261130p" defer></script>
+    <script src="pwa-register.js?v=20261202a" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content" data-en="Skip to content" data-am="ወደ ዋናው ይዘት ዝለል" data-om="Gara qabiyyee ijootti darbi">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <header class="site-header">
       <a class="wordmark" href="#home">
         <span class="wordmark-mark" aria-hidden="true"><img class="wordmark-photo" src="images/terrace-logo.webp" alt="" width="40" height="40" decoding="async"></span>
@@ -63,7 +65,7 @@
         </button>
       </div>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero" id="home" aria-labelledby="hero-title">
         <figure class="hero-image">
           <img width="1600" height="1063" class="hero-slide is-active" src="images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84.webp" alt="Panoramic view of a traditional village in the Konso Cultural Landscape" fetchpriority="high" decoding="async" srcset="images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84-480.webp 480w, images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84-720.webp 720w, images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84-1024.webp 1024w, images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84-1200.webp 1200w, images/commons/commons-panoramic-view-of-a-konso-village-jpg-39dabb84.webp 1600w" sizes="100vw">
@@ -356,6 +358,7 @@
           <button class="photo-filter" type="button" data-photo-filter="food" aria-pressed="false">Food &amp; markets</button>
           <button class="photo-filter" type="button" data-photo-filter="culture" aria-pressed="false">People &amp; craft</button>
         </div>
+        <p class="gallery-status" id="gallery-status" role="status" aria-live="polite"></p>
         <div class="photo-grid">
           <figure class="photo-card photo-card-wide" data-photo-category="landscape">
             <button class="photo-open" type="button" aria-label="View Gesergiyo sand pinnacles photograph"><img width="1600" height="1063" src="images/commons/commons-new-york-rock-formations-near-konso-jpg-2f418e38.webp" alt="Eroded sand towers and cliffs at Gesergiyo in the Konso region" loading="lazy" decoding="async" fetchpriority="low" srcset="images/commons/commons-new-york-rock-formations-near-konso-jpg-2f418e38-400.webp 400w, images/commons/commons-new-york-rock-formations-near-konso-jpg-2f418e38.webp 960w" sizes="(max-width: 600px) 100vw, 400px"></button>
@@ -592,7 +595,9 @@
         </div>
         <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-viewer-title">
           <form method="dialog"><button class="photo-viewer-close" type="submit" aria-label="Close photograph" data-aria-key="photoViewerClose">×</button></form>
-          <figure><img id="photo-viewer-image" alt="" loading="lazy" decoding="async" fetchpriority="low"><figcaption><strong id="photo-viewer-title"></strong></figcaption></figure>
+          <button class="photo-viewer-prev" type="button" aria-label="Previous photograph" data-aria-key="photoViewerPrev">‹</button>
+          <button class="photo-viewer-next" type="button" aria-label="Next photograph" data-aria-key="photoViewerNext">›</button>
+          <figure><img id="photo-viewer-image" alt="" loading="lazy" decoding="async" fetchpriority="low"><figcaption><strong id="photo-viewer-title"></strong><span class="photo-viewer-count" id="photo-viewer-count" aria-hidden="true"></span></figcaption></figure>
         </dialog>
       </section>
       <section class="story-section" id="stories" aria-labelledby="story-title">

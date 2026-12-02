@@ -3539,3 +3539,189 @@ html[data-theme="dark"][lang="om"] :is(h1, h2, h3, h4, .wordmark-text strong,
   html[lang="om"] .header-tools select { width: 88px; }
   html[lang="om"] .theme-toggle { width: 36px; }
 }
+
+/* ==========================================================================
+   v21 — HCI + DYNAMIC INTERACTION LAYER
+   Visible feedback for scrolling, filtering, loading and photo browsing.
+   Every motion here is decorative: content stays readable without it, and
+   the reduced-motion rules at the bottom remove it for users who ask.
+   ========================================================================== */
+
+/* Keyboard-first way past the navigation. */
+.skip-link,
+html[data-theme] .skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 300;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background-color: #0066d6;
+  background-image: linear-gradient(135deg, #0a84ff, #0066d6);
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .28);
+  transform: translateY(-160%);
+  transition: transform .25s var(--ease), box-shadow .2s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible,
+html[data-theme] .skip-link:focus,
+html[data-theme] .skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Show that the skip link landed, without drawing outside the viewport. */
+#main-content:focus-visible {
+  outline: 3px solid #0a84ff;
+  outline-offset: -3px;
+}
+
+/* Quiet reading-progress line. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 250;
+  height: 3px;
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0a84ff, #5ac8fa, #0a84ff);
+  box-shadow: 0 0 12px rgba(10, 132, 255, .55);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .12s linear;
+}
+
+/* Gallery count and filter feedback. */
+.gallery-status {
+  min-height: 22px;
+  margin: -4px 0 16px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+@keyframes gallery-in {
+  from { opacity: 0; transform: translateY(16px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+.photo-card.is-entering { animation: gallery-in .5s var(--ease) both; }
+
+/* Story tab changes get a short, calm cross-fade. */
+@keyframes story-swap {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.story-section.is-switching #story-title,
+.story-section.is-switching #story-description,
+.story-section.is-switching #story-image { animation: story-swap .5s var(--ease) both; }
+.story-section.is-switching #story-description { animation-delay: .05s; }
+
+/* Planner loading + list entrance feedback. */
+@keyframes planner-spin { to { transform: rotate(1turn); } }
+.planner-status.is-loading { display: flex; align-items: center; gap: 9px; }
+.planner-status.is-loading::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  opacity: .75;
+  animation: planner-spin .75s linear infinite;
+}
+.itinerary-list.is-loading { opacity: .55; }
+@keyframes itinerary-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.itinerary-list li { animation: itinerary-in .45s var(--ease) both; }
+.download-plan:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Photo viewer: explicit previous / next affordances and position counter. */
+.photo-viewer-close { width: 44px; height: 44px; }
+.photo-viewer-prev,
+.photo-viewer-next {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  background: rgba(20, 20, 24, .62);
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+.photo-viewer-prev { left: 10px; }
+.photo-viewer-next { right: 10px; }
+.photo-viewer-prev:hover,
+.photo-viewer-next:hover {
+  border-color: rgba(255, 255, 255, .5);
+  background: rgba(10, 132, 255, .85);
+}
+.photo-viewer-prev:active,
+.photo-viewer-next:active { transform: translateY(-50%) scale(.94); }
+.photo-viewer-count {
+  margin-left: auto;
+  color: rgba(255, 255, 255, .66);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+@keyframes photo-swap {
+  from { opacity: .35; transform: scale(.995); }
+  to { opacity: 1; transform: none; }
+}
+.photo-viewer img.is-swapping { animation: photo-swap .32s ease both; }
+
+/* Press feedback on compact controls. */
+:is(.photo-filter, .planner-option, .download-plan, .checklist-print):active { transform: scale(.97); }
+
+/* While the mobile sheet is open, the page behind it should not scroll. */
+body.nav-open { overflow: hidden; }
+
+@media (max-width: 560px) {
+  .photo-viewer-prev { left: 4px; }
+  .photo-viewer-next { right: 4px; }
+}
+
+@media print {
+  .skip-link,
+  .scroll-progress { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link,
+  .scroll-progress span { transition: none; }
+  .photo-card.is-entering,
+  .story-section.is-switching #story-title,
+  .story-section.is-switching #story-description,
+  .story-section.is-switching #story-image,
+  .itinerary-list li,
+  .photo-viewer img.is-swapping { animation: none; }
+  .planner-status.is-loading::before { animation: none; }
+}

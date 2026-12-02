@@ -136,6 +136,13 @@ const siteNav = document.querySelector("#site-nav");
 const photoViewer = document.querySelector("#photo-viewer");
 const viewerImage = document.querySelector("#photo-viewer-image");
 const viewerTitle = document.querySelector("#photo-viewer-title");
+const viewerCount = document.querySelector("#photo-viewer-count");
+const viewerPrev = document.querySelector(".photo-viewer-prev");
+const viewerNext = document.querySelector(".photo-viewer-next");
+let viewerList = [];
+let viewerIndex = -1;
+let lastPhotoTrigger = null;
+const galleryStatus = document.querySelector("#gallery-status");
 const plannerList = document.querySelector("#itinerary-list");
 const plannerStatus = document.querySelector("#planner-status");
 const pageTitle = document.title;
@@ -145,6 +152,7 @@ let selectedVisitDays = 1;
 let currentItinerary = null;
 let itineraryRequestId = 0;
 let profileRequestId = 0;
+let storySwitchTimer = 0;
 
 /* Status copy follows the selected language, including Afaan Oromoo. */
 const UI_TEXT = {
@@ -187,6 +195,21 @@ const UI_TEXT = {
     en: "Confirm routes and access with a local guide.",
     am: "መንገዶችንና የመድረሻ ፈቃድን ከአካባቢው አስጎብኚ ጋር ያረጋግጡ።",
     om: "Karaa fi seensaa qajeelcha naannoo waliin mirkaneeffadhu."
+  },
+  galleryCount: {
+    en: (shown, total) => `Showing ${shown} of ${total} photographs`,
+    am: (shown, total) => `${shown} ከ${total} ፎቶዎች ይታያሉ`,
+    om: (shown, total) => `Suuraa ${shown} / ${total} agarsiifama`
+  },
+  viewerPrev: {
+    en: "Previous photograph",
+    am: "ቀዳሚ ፎቶ",
+    om: "Suuraa duraa"
+  },
+  viewerNext: {
+    en: "Next photograph",
+    am: "ቀጣይ ፎቶ",
+    om: "Suuraa itti aanu"
   }
 };
 
@@ -313,6 +336,8 @@ function setLanguage(language) {
   document.querySelector(".planner-options").setAttribute("aria-label", language === "am" ? "የጉብኝት ቀናትን ይምረጡ" : language === "om" ? "Dheerina daawwannaa filadhu" : "Choose a visit length");
   document.querySelector(".itinerary-list").setAttribute("aria-label", language === "am" ? "የጉብኝት አስተያየት እቅድ" : language === "om" ? "Qabxiiwwan daawwannaa" : "Suggested visit outline");
   document.querySelector(".photo-viewer-close").setAttribute("aria-label", language === "am" ? "ፎቶውን ዝጋ" : language === "om" ? "Suuraa cufi" : "Close photograph");
+  if (viewerPrev) viewerPrev.setAttribute("aria-label", uiText("viewerPrev", language));
+  if (viewerNext) viewerNext.setAttribute("aria-label", uiText("viewerNext", language));
   document.querySelector(".hero-pause").title = language === "am" ? "የስላይድ ትርኢቱን ያቁሙ" : language === "om" ? "Slideshow dhaabi" : "Pause slideshow";
   document.querySelector("#people-profile-intro").textContent = uiText("profileLoading", language);
   document.querySelector(".map-block iframe").title = language === "am" ? "በደቡባዊ ኢትዮጵያ የኮንሶ ደጋማ አካባቢ የሚገኘው የካራት ከተማ ካርታ" : language === "om" ? "Kaartaa magaalaa Kaaraatii baddaa Konsoo keessa, kibba Itoophiyaa" : "Map of Karat town in the Konso highlands, southern Ethiopia";
@@ -331,17 +356,41 @@ function setLanguage(language) {
   refreshThemeLabel();
 }
 
-function applyPhotoFilter(filter) {
+function updateGalleryStatus() {
+  if (!galleryStatus) return;
+  const total = document.querySelectorAll(".photo-card").length;
+  const shown = document.querySelectorAll(".photo-card:not([hidden])").length;
+  const language = ["am", "om"].includes(document.documentElement.lang) ? document.documentElement.lang : "en";
+  galleryStatus.textContent = uiText("galleryCount", language, shown, total);
+}
+
+function applyPhotoFilter(filter, animate = false) {
   selectedPhotoFilter = filter;
-  document.querySelectorAll(".photo-card").forEach((card) => {
+  const cards = [...document.querySelectorAll(".photo-card")];
+  cards.forEach((card) => {
     card.hidden = filter !== "all" && card.dataset.photoCategory !== filter;
+    if (animate && !card.hidden) card.classList.remove("is-entering");
   });
+  if (animate) {
+    /* One reflow for the whole grid instead of one per card. */
+    void document.querySelector(".photo-grid")?.offsetWidth;
+    let visibleIndex = 0;
+    cards.forEach((card) => {
+      if (card.hidden) return;
+      card.style.animationDelay = `${Math.min(visibleIndex, 8) * 45}ms`;
+      card.classList.add("is-entering");
+      visibleIndex += 1;
+    });
+  }
   document.querySelectorAll(".photo-filter").forEach((button) => {
     const active = button.dataset.photoFilter === filter;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
+  updateGalleryStatus();
 }
+
+document.addEventListener("gallerychange", updateGalleryStatus);
 
 async function renderItinerary() {
   const language = ["am", "om"].includes(document.documentElement.lang) ? document.documentElement.lang : "en";
@@ -349,6 +398,9 @@ async function renderItinerary() {
   const downloadButton = document.querySelector("#download-plan");
   currentItinerary = null;
   downloadButton.disabled = true;
+  plannerList.classList.add("is-loading");
+  plannerStatus.classList.add("is-loading");
+  plannerList.setAttribute("aria-busy", "true");
   plannerStatus.textContent = uiText("itineraryLoading", language);
 
   try {
@@ -375,17 +427,24 @@ async function renderItinerary() {
     heading.textContent = title;
     description.textContent = detail;
     copy.append(heading, description);
+    item.style.animationDelay = `${index * 55}ms`;
     item.append(number, copy);
     return item;
     });
     plannerList.replaceChildren(...items);
     downloadButton.disabled = false;
+    plannerList.classList.remove("is-loading");
+    plannerStatus.classList.remove("is-loading");
     plannerStatus.textContent = "";
   } catch (error) {
     if (requestId !== itineraryRequestId) return;
     console.error("Could not load the Konso itinerary.", error);
     plannerList.replaceChildren();
+    plannerList.classList.remove("is-loading");
+    plannerStatus.classList.remove("is-loading");
     plannerStatus.textContent = uiText("itineraryError", language);
+  } finally {
+    if (requestId === itineraryRequestId) plannerList.setAttribute("aria-busy", "false");
   }
 }
 
@@ -454,14 +513,47 @@ async function loadPeopleProfile(language) {
   }
 }
 
-function showPhoto(button) {
+function visiblePhotoButtons() {
+  return [...document.querySelectorAll(".photo-open")].filter((button) => {
+    const card = button.closest(".photo-card");
+    return !card || !card.hidden;
+  });
+}
+
+/* Use the full-resolution file for the modal; thumbnails stay small and fast. */
+function renderViewerPhoto() {
+  const button = viewerList[viewerIndex];
+  if (!button) return;
   const card = button.closest(".photo-card");
   const image = card.querySelector("img");
-  /* Use the full-resolution file for the modal; thumbnails stay small and fast. */
   viewerImage.src = image.dataset.full || image.src;
   viewerImage.alt = image.alt;
   viewerTitle.textContent = card.querySelector("strong").textContent;
-  photoViewer.showModal();
+  if (viewerCount) viewerCount.textContent = `${viewerIndex + 1} / ${viewerList.length}`;
+  viewerImage.classList.remove("is-swapping");
+  void viewerImage.offsetWidth;
+  viewerImage.classList.add("is-swapping");
+}
+
+function showPhoto(button) {
+  viewerList = visiblePhotoButtons();
+  viewerIndex = viewerList.indexOf(button);
+  if (viewerIndex < 0) return;
+  lastPhotoTrigger = button;
+  renderViewerPhoto();
+  if (typeof photoViewer.showModal === "function") photoViewer.showModal();
+  document.querySelector(".photo-viewer-close")?.focus();
+}
+
+function stepPhoto(direction) {
+  if (!viewerList.length) return;
+  viewerIndex = (viewerIndex + direction + viewerList.length) % viewerList.length;
+  renderViewerPhoto();
+}
+
+function restorePhotoFocus() {
+  if (lastPhotoTrigger && document.contains(lastPhotoTrigger)) lastPhotoTrigger.focus();
+  lastPhotoTrigger = null;
 }
 
 function downloadItinerary() {
@@ -504,6 +596,14 @@ function selectStory(tab) {
     item.tabIndex = selected ? 0 : -1;
   });
   refreshStory();
+  const section = document.querySelector(".story-section");
+  if (section) {
+    section.classList.remove("is-switching");
+    void section.offsetWidth;
+    section.classList.add("is-switching");
+    window.clearTimeout(storySwitchTimer);
+    storySwitchTimer = window.setTimeout(() => section.classList.remove("is-switching"), 560);
+  }
 }
 
 function setTheme(theme) {
@@ -530,21 +630,33 @@ function refreshThemeLabel() {
 storyTabs.forEach((tab, index) => {
   tab.addEventListener("click", () => selectStory(tab));
   tab.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     const direction = event.key === "ArrowRight" ? 1 : -1;
-    const nextTab = storyTabs[(index + direction + storyTabs.length) % storyTabs.length];
+    const nextTab = event.key === "Home"
+      ? storyTabs[0]
+      : event.key === "End"
+        ? storyTabs[storyTabs.length - 1]
+        : storyTabs[(index + direction + storyTabs.length) % storyTabs.length];
     nextTab.focus();
     selectStory(nextTab);
   });
 });
 
 document.querySelectorAll(".photo-filter").forEach((button) => {
-  button.addEventListener("click", () => applyPhotoFilter(button.dataset.photoFilter));
+  button.addEventListener("click", () => applyPhotoFilter(button.dataset.photoFilter, true));
 });
 
 document.querySelectorAll(".photo-open").forEach((button) => {
   button.addEventListener("click", () => showPhoto(button));
+});
+
+viewerPrev?.addEventListener("click", () => stepPhoto(-1));
+viewerNext?.addEventListener("click", () => stepPhoto(1));
+photoViewer.addEventListener("close", restorePhotoFocus);
+viewerImage.addEventListener("animationend", () => viewerImage.classList.remove("is-swapping"));
+document.addEventListener("animationend", (event) => {
+  if (event.animationName === "gallery-in") event.target.classList.remove("is-entering");
 });
 
 photoViewer.addEventListener("click", (event) => {
@@ -552,7 +664,10 @@ photoViewer.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && photoViewer.open) photoViewer.close();
+  if (!photoViewer.open) return;
+  if (event.key === "Escape") photoViewer.close();
+  else if (event.key === "ArrowLeft") { event.preventDefault(); stepPhoto(-1); }
+  else if (event.key === "ArrowRight") { event.preventDefault(); stepPhoto(1); }
 });
 
 document.querySelectorAll(".planner-option").forEach((button) => {
@@ -573,19 +688,28 @@ document.querySelector("#download-plan").addEventListener("click", downloadItine
 languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
 themeToggle.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+function setMenuOpen(open, restoreFocus = false) {
+  menuToggle.setAttribute("aria-expanded", String(open));
   refreshMenuLabel();
-  siteNav.classList.toggle("is-open", !isOpen);
-});
+  siteNav.classList.toggle("is-open", open);
+  document.body.classList.toggle("nav-open", open);
+  if (!open && restoreFocus) menuToggle.focus();
+}
 
+menuToggle.addEventListener("click", () => setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true"));
 siteNav.addEventListener("click", (event) => {
-  if (!event.target.closest("a")) return;
-  menuToggle.setAttribute("aria-expanded", "false");
-  refreshMenuLabel();
-  siteNav.classList.remove("is-open");
+  if (event.target.closest("a")) setMenuOpen(false);
 });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") setMenuOpen(false, true);
+});
+document.addEventListener("click", (event) => {
+  if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+  if (siteNav.contains(event.target) || menuToggle.contains(event.target)) return;
+  setMenuOpen(false);
+});
+const menuQuery = window.matchMedia("(max-width: 1300px)");
+menuQuery.addEventListener?.("change", () => { if (!menuQuery.matches) setMenuOpen(false); });
 
 document.querySelectorAll(".photo-card img").forEach((image) => { image.dataset.englishAlt = image.alt; });
 setTheme(readPreference("konso-theme", "light"));
